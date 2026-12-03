@@ -62,6 +62,22 @@ recording. Do not rerun strict-real from frame zero for this demonstration.
 - Results do not generalize to real deployments. Recheck model, checkpoint, footage, and license
   rights before redistribution or commercial use.
 
+## Streamlit deployment
+
+For Streamlit Community Cloud, deploy `app/streamlit_app.py` (not `app/web.py`) and select
+**Python 3.12** in Advanced settings. The Streamlit entry point uses the smaller
+[app/requirements.txt](app/requirements.txt), avoiding the Torch/vision packages used only by the
+local detector workflow. The hosted app builds a compact synthetic S02 incident index on startup;
+it does not include the local park clip or `.env`. Groq is optional and uses only a key entered for
+an individual question.
+
+To run it locally after installing those app dependencies:
+
+```powershell
+python -m pip install -r app/requirements.txt
+python -m streamlit run app/streamlit_app.py
+```
+
 ## Optional Groq models
 
 The dashboard at `http://127.0.0.1:8765` also accepts a Groq API key in the “Groq connection”
