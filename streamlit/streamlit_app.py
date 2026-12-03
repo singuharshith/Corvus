@@ -1,24 +1,28 @@
 """Streamlit entry point for the hosted Corvus demo dashboard."""
 
-
+import sys
 from pathlib import Path
 
 import streamlit as st
 import yaml
 
-from agent.graph import CorvusAgent
-from agent.llm import MockAnswerModel, tool_calling_model_from_environment
-from agent.tools import CorvusTools
-from app.track_a import TrackAProcessor
-from memory.db import FrameDatabase
-from memory.queries import FrameQueryService
-from reasoning.habits import HabitModel
-from sim.scenario_runner import run_scenario
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+# Import project modules after adding the repository root for Streamlit's working directory.
+from agent.graph import CorvusAgent  # noqa: E402
+from agent.llm import MockAnswerModel, tool_calling_model_from_environment  # noqa: E402
+from agent.tools import CorvusTools  # noqa: E402
+from app.track_a import TrackAProcessor  # noqa: E402
+from memory.db import FrameDatabase  # noqa: E402
+from memory.queries import FrameQueryService  # noqa: E402
+from reasoning.habits import HabitModel  # noqa: E402
+from sim.scenario_runner import run_scenario  # noqa: E402
 
 
 st.set_page_config(page_title="Corvus | Security Monitor", page_icon="C", layout="wide")
 
-ROOT = Path(__file__).resolve().parents[1]
 DATABASE_PATH = ROOT / "data" / "streamlit_demo.db"
 SCENARIO_ID = "S02_midnight_loiter"
 
