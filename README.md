@@ -65,7 +65,8 @@ recording. Do not rerun strict-real from frame zero for this demonstration.
 ## Streamlit deployment
 
 For Streamlit Community Cloud, deploy `streamlit/streamlit_app.py` (not `app/web.py`) and select
-**Python 3.12** in Advanced settings. The Streamlit entry point uses the smaller
+**Python 3.12** in Advanced settings (recommended). The deployment dependencies also support
+Python 3.14 with the current Pillow pin. The Streamlit entry point uses the smaller
 [streamlit/requirements.txt](streamlit/requirements.txt), avoiding the Torch/vision packages used only by the
 local detector workflow. The hosted app builds a compact synthetic S02 incident index on startup;
 it does not include the local park clip or `.env`. Groq is optional and uses only a key entered for
