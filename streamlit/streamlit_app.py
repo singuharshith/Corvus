@@ -1,5 +1,6 @@
 """Streamlit entry point for the hosted Corvus demo dashboard."""
 
+
 from pathlib import Path
 
 import streamlit as st
