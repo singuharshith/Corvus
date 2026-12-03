@@ -1,0 +1,27 @@
+seed: 42
+time_zone: UTC
+frame_interval_s: 10
+sortie_duration_min: 6
+keyframe_gate:
+  tau: 0.35
+  max_gap_s: 60
+perception:
+  mock_miss_rate: 0.10
+  mock_attribute_error_rate: 0.08
+rules:
+  loiter_dwell_s: 300
+evaluation:
+  match_tolerance_s: 10
+llm:
+  provider: mock
+  model_id: qwen/qwen3.8-27b
+vlm:
+  provider: mock
+  model_id: qwen/qwen3.8-27b
+  request_budget:
+    max_calls_per_run: 15
+    max_estimated_tokens_per_run: 40000
+    tokens_per_image: 2048
+    chars_per_prompt_token: 4
+real_video:
+  minimum_clip_count: 1

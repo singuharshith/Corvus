@@ -1,0 +1,8 @@
+{
+  "alert_type": "telemetry_unreliable",
+  "zone": "unknown",
+  "evidence_frame_ids": [
+    "S07_gps_drift:F000000"
+  ],
+  "justification": "GPS HDOP rose to 5.0"
+}

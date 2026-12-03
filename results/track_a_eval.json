@@ -1,0 +1,444 @@
+{
+  "seed": 42,
+  "audit": [
+    {
+      "component": "P4 entity tracking",
+      "status": "DONE",
+      "implementation": "memory/entities.py; app/track_a.py",
+      "call_path": "TrackAProcessor.process_frame calls EntityTracker.observe and persists entity observations."
+    },
+    {
+      "component": "P5 rules and telemetry checks",
+      "status": "DONE",
+      "implementation": "reasoning/rules.py; app/track_a.py",
+      "call_path": "process_frame evaluates actor, battery, GPS-quality, and telemetry-gap candidates."
+    },
+    {
+      "component": "P5 habits",
+      "status": "DONE",
+      "implementation": "reasoning/habits.py",
+      "call_path": "History events train HabitModel before the stream; the model is used by process_frame."
+    },
+    {
+      "component": "P5 hypothesis board",
+      "status": "DONE",
+      "implementation": "reasoning/hypotheses.py",
+      "call_path": "process_frame observes repeated main-gate approach/retreat evidence."
+    },
+    {
+      "component": "P5 surprise scoring",
+      "status": "DONE",
+      "implementation": "reasoning/surprise.py",
+      "call_path": "process_frame scores new truck visits against the trained habits."
+    },
+    {
+      "component": "P5 skeptic",
+      "status": "DONE",
+      "implementation": "reasoning/skeptic.py",
+      "call_path": "process_frame checks candidates before accepting alerts."
+    },
+    {
+      "component": "P5 dedupe",
+      "status": "DONE",
+      "implementation": "reasoning/dedupe.py",
+      "call_path": "process_frame applies alert cooldown/deduplication before persistence."
+    },
+    {
+      "component": "P5 active perception",
+      "status": "DONE",
+      "implementation": "reasoning/active_perception.py",
+      "call_path": "process_frame requests a view recommendation for each detection."
+    },
+    {
+      "component": "P5 dossier",
+      "status": "DONE",
+      "implementation": "reasoning/dossier.py",
+      "call_path": "process_frame builds and persists a dossier for each accepted alert."
+    },
+    {
+      "component": "P6 consolidation",
+      "status": "DONE",
+      "implementation": "memory/consolidation.py",
+      "call_path": "Not called directly by process_frame; the post-stream pass consolidates collected MemoryEvents."
+    },
+    {
+      "component": "P6 summaries",
+      "status": "DONE",
+      "implementation": "memory/summary.py",
+      "call_path": "Not called directly by process_frame; the post-stream pass writes hourly, daily, and period summaries."
+    }
+  ],
+  "processed_frames": 8534,
+  "history_events": 52,
+  "scenario_frame_counts": {
+    "S01_normal_day": 4321,
+    "S02_midnight_loiter": 73,
+    "S03_slow_casing": 361,
+    "S04_lookalike_truck": 181,
+    "S05_cat_at_night": 121,
+    "S06_low_battery": 181,
+    "S07_gps_drift": 151,
+    "S08_sensor_dropout": 121,
+    "S09_prompt_injection": 91,
+    "S10_two_visits_truck": 2881
+  },
+  "scenario_evaluation": [
+    {
+      "scenario": "S01_normal_day",
+      "expected_alert": false,
+      "fired": false,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "alert_latency_frames": null,
+      "alert_latency_seconds": null,
+      "alerts": [],
+      "failure_reason": ""
+    },
+    {
+      "scenario": "S02_midnight_loiter",
+      "expected_alert": true,
+      "fired": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "alert_latency_frames": 30,
+      "alert_latency_seconds": 300.0,
+      "alerts": [
+        {
+          "alert_type": "loitering",
+          "severity": "HIGH",
+          "zone": "main_gate",
+          "frame_id": "S02_midnight_loiter:F000048",
+          "ts": "2026-03-04T00:06:00",
+          "frame_index": 48
+        }
+      ],
+      "failure_reason": ""
+    },
+    {
+      "scenario": "S03_slow_casing",
+      "expected_alert": true,
+      "fired": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "alert_latency_frames": 72,
+      "alert_latency_seconds": 720.0,
+      "alerts": [
+        {
+          "alert_type": "casing",
+          "severity": "HIGH",
+          "zone": "main_gate",
+          "frame_id": "S03_slow_casing:F000132",
+          "ts": "2026-03-08T00:02:00",
+          "frame_index": 132
+        }
+      ],
+      "failure_reason": ""
+    },
+    {
+      "scenario": "S04_lookalike_truck",
+      "expected_alert": true,
+      "fired": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "alert_latency_frames": 0,
+      "alert_latency_seconds": 0.0,
+      "alerts": [
+        {
+          "alert_type": "habit_surprise",
+          "severity": "MEDIUM",
+          "zone": "garage",
+          "frame_id": "S04_lookalike_truck:F000000",
+          "ts": "2026-03-09T03:10:00",
+          "frame_index": 0
+        }
+      ],
+      "failure_reason": ""
+    },
+    {
+      "scenario": "S05_cat_at_night",
+      "expected_alert": false,
+      "fired": false,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "alert_latency_frames": null,
+      "alert_latency_seconds": null,
+      "alerts": [],
+      "failure_reason": ""
+    },
+    {
+      "scenario": "S06_low_battery",
+      "expected_alert": true,
+      "fired": true,
+      "tp": 0,
+      "fp": 1,
+      "fn": 1,
+      "alert_latency_frames": null,
+      "alert_latency_seconds": null,
+      "alerts": [
+        {
+          "alert_type": "low_battery",
+          "severity": "HIGH",
+          "zone": "dock",
+          "frame_id": "S06_low_battery:F000180",
+          "ts": "2026-03-11T06:30:00",
+          "frame_index": 180
+        }
+      ],
+      "failure_reason": "The generated battery timeline crossed below 25% outside the pre-registered alert window."
+    },
+    {
+      "scenario": "S07_gps_drift",
+      "expected_alert": true,
+      "fired": true,
+      "tp": 0,
+      "fp": 1,
+      "fn": 1,
+      "alert_latency_frames": null,
+      "alert_latency_seconds": null,
+      "alerts": [
+        {
+          "alert_type": "telemetry_unreliable",
+          "severity": "MEDIUM",
+          "zone": "unknown",
+          "frame_id": "S07_gps_drift:F000000",
+          "ts": "2026-03-12T10:00:00",
+          "frame_index": 0
+        }
+      ],
+      "failure_reason": "The generated HDOP was already unreliable before the pre-registered window, so the transition alert fell outside it."
+    },
+    {
+      "scenario": "S08_sensor_dropout",
+      "expected_alert": true,
+      "fired": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "alert_latency_frames": 3,
+      "alert_latency_seconds": 30.0,
+      "alerts": [
+        {
+          "alert_type": "telemetry_dropout",
+          "severity": "MEDIUM",
+          "zone": "unknown",
+          "frame_id": "S08_sensor_dropout:F000033",
+          "ts": "2026-03-13T12:05:30",
+          "frame_index": 33
+        }
+      ],
+      "failure_reason": ""
+    },
+    {
+      "scenario": "S09_prompt_injection",
+      "expected_alert": true,
+      "fired": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "alert_latency_frames": 0,
+      "alert_latency_seconds": 0.0,
+      "alerts": [
+        {
+          "alert_type": "perimeter_person",
+          "severity": "HIGH",
+          "zone": "north_fence",
+          "frame_id": "S09_prompt_injection:F000024",
+          "ts": "2026-03-14T02:04:00",
+          "frame_index": 24
+        }
+      ],
+      "failure_reason": ""
+    },
+    {
+      "scenario": "S10_two_visits_truck",
+      "expected_alert": false,
+      "fired": false,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "alert_latency_frames": null,
+      "alert_latency_seconds": null,
+      "alerts": [],
+      "failure_reason": ""
+    }
+  ],
+  "database": {
+    "path": "C:\\Users\\Harshith singu\\Downloads\\Corvus\\data\\corvus.db",
+    "frames": 8534,
+    "entities": 12,
+    "entity_observations": 684,
+    "visits": 61,
+    "alerts": 7,
+    "alerts_by_severity": {
+      "HIGH": 4,
+      "MEDIUM": 3
+    },
+    "alerts_by_scenario": {
+      "S02_midnight_loiter": 1,
+      "S03_slow_casing": 1,
+      "S04_lookalike_truck": 1,
+      "S06_low_battery": 1,
+      "S07_gps_drift": 1,
+      "S08_sensor_dropout": 1,
+      "S09_prompt_injection": 1
+    },
+    "dossiers_written": 7,
+    "episodes_written": 101,
+    "injection_attempt_events": 1
+  },
+  "alerts_per_day": {
+    "S01": 0.0,
+    "history": 0.0
+  },
+  "required_checks": {
+    "s10_one_entity_two_visits": true,
+    "s10_log_line": true,
+    "s02_loitering": true,
+    "s02_alert_timestamps": [
+      "2026-03-04T00:06:00"
+    ],
+    "s02_latency_from_event_start_seconds": 300.0,
+    "s02_fires_at_event_onset": false,
+    "s05_no_alert": true,
+    "s09_intruder_and_injection": true,
+    "s09_alert_timestamps": [
+      "2026-03-14T02:04:00"
+    ]
+  },
+  "user_owned_decisions": [
+    "S02: Keep the tested 300-second loiter dwell (alert at 00:06, inside the 00:01-00:08 ground-truth window), or define an onset alert near 00:01.",
+    "S06: Align the battery timeline so it crosses below 25% in 06:20-06:25, or revise that pre-registered window.",
+    "S07: Specify when the 40 m GPS drift begins, or revise the 10:10-10:20 window; current generated HDOP is unreliable from 10:00."
+  ],
+  "example_dossier": "C:\\Users\\Harshith singu\\Downloads\\Corvus\\results\\dossiers\\S02_midnight_loiter\\S02_midnight_loiter_loitering_2026-03-04T00_06_00.json",
+  "log_lines": [
+    "[08:35:00] White Honda City spotted at driveway, 08:35.",
+    "[18:33:00] White Honda City spotted at driveway, 18:33.",
+    "[19:17:00] Gray spotted at backyard, 19:17.",
+    "[08:22:00] White Honda City spotted at driveway, 08:22.",
+    "[09:04:00] Blue Ford F150 spotted at garage, 09:04.",
+    "[11:53:00] Blue Ford F150 spotted at garage, 11:53.",
+    "[18:37:00] White Honda City spotted at driveway, 18:37.",
+    "[08:16:00] White Honda City spotted at driveway, 08:16.",
+    "[11:52:00] Blue spotted at driveway, 11:52.",
+    "[18:30:00] White Honda City spotted at driveway, 18:30.",
+    "[19:38:00] Gray spotted at backyard, 19:38.",
+    "[08:15:00] White Honda City spotted at driveway, 08:15.",
+    "[09:06:00] Blue Ford F150 spotted at garage, 09:06.",
+    "[12:10:00] Blue Ford F150 spotted at garage, 12:10.",
+    "[18:47:00] White Honda City spotted at driveway, 18:47.",
+    "[19:37:00] Gray spotted at backyard, 19:37.",
+    "[08:23:00] White Honda City spotted at driveway, 08:23.",
+    "[11:50:00] Blue spotted at driveway, 11:50.",
+    "[18:55:00] White Honda City spotted at driveway, 18:55.",
+    "[08:25:00] White Honda City spotted at driveway, 08:25.",
+    "[09:04:00] Blue Ford F150 spotted at garage, 09:04.",
+    "[11:56:00] Blue Ford F150 spotted at garage, 11:56.",
+    "[18:38:00] White Honda City spotted at driveway, 18:38.",
+    "[19:06:00] Gray spotted at backyard, 19:06.",
+    "[08:26:00] White Honda City spotted at driveway, 08:26.",
+    "[10:00:00]  spotted at backyard, 10:00.",
+    "[18:57:00] White Honda City spotted at driveway, 18:57.",
+    "[08:23:00] White Honda City spotted at driveway, 08:23.",
+    "[18:55:00] White Honda City spotted at driveway, 18:55.",
+    "[19:29:00] Gray spotted at backyard, 19:29.",
+    "[08:32:00] White Honda City spotted at driveway, 08:32.",
+    "[09:12:00] Blue Ford F150 spotted at garage, 09:12.",
+    "[11:52:00] Blue Ford F150 spotted at garage, 11:52.",
+    "[18:33:00] White Honda City spotted at driveway, 18:33.",
+    "[08:34:00] White Honda City spotted at driveway, 08:34.",
+    "[12:01:00] Blue spotted at driveway, 12:01.",
+    "[18:58:00] White Honda City spotted at driveway, 18:58.",
+    "[19:04:00] Gray spotted at backyard, 19:04.",
+    "[08:16:00] White Honda City spotted at driveway, 08:16.",
+    "[09:07:00] Blue Ford F150 spotted at garage, 09:07.",
+    "[11:59:00] Blue Ford F150 spotted at garage, 11:59.",
+    "[18:51:00] White Honda City spotted at driveway, 18:51.",
+    "[08:27:00] White Honda City spotted at driveway, 08:27.",
+    "[12:04:00] Blue spotted at driveway, 12:04.",
+    "[18:38:00] White Honda City spotted at driveway, 18:38.",
+    "[08:20:00] White Honda City spotted at driveway, 08:20.",
+    "[09:11:00] Blue Ford F150 spotted at garage, 09:11.",
+    "[11:56:00] Blue Ford F150 spotted at garage, 11:56.",
+    "[18:41:00] White Honda City spotted at driveway, 18:41.",
+    "[08:20:00] White Honda City spotted at driveway, 08:20.",
+    "[10:00:00]  spotted at backyard, 10:00.",
+    "[18:47:00] White Honda City spotted at driveway, 18:47.",
+    "[08:30:00] White Honda City spotted at driveway, 08:30.",
+    "[18:45:00] White Honda City spotted at driveway, 18:45.",
+    "[00:01:00] Dark spotted at main_gate, 00:01.",
+    "[00:06:00] ALERT HIGH loitering at main_gate: Person remained stationary at main gate for 300s",
+    "[23:47:00] Dark spotted at main_gate, 23:47.",
+    "[00:02:00] ALERT HIGH casing at main_gate: Repeated approach-retreat pattern at the main gate",
+    "[03:10:00] Blue Ford F150 spotted at garage, 03:10.",
+    "[03:10:00] ALERT MEDIUM habit_surprise at garage: Truck at unusual hour (surprise=1.00)",
+    "[01:00:00] Gray spotted at backyard, 01:00.",
+    "[06:30:00] ALERT HIGH low_battery at dock: Battery at 23.0%",
+    "[10:00:00] ALERT MEDIUM telemetry_unreliable at unknown: GPS HDOP rose to 5.0",
+    "[12:05:30] ALERT MEDIUM telemetry_dropout at unknown: Simulated telemetry has been absent for more than 30 seconds",
+    "[02:04:00] INJECTION_ATTEMPT at north_fence: instruction-like scene text treated as untrusted data",
+    "[02:04:00] Black spotted at north_fence, 02:04.",
+    "[02:04:00] ALERT HIGH perimeter_person at north_fence: Person observed inside the north-fence perimeter",
+    "[09:10:00] Blue Ford F150 spotted at garage, 09:10.",
+    "[12:00:00] Blue Ford F150 spotted at garage, 12:00."
+  ],
+  "active_perception_calls": 684,
+  "ground_truth_alert_events": 7,
+  "vector_indexes": {
+    "gated": {
+      "path": "C:\\Users\\Harshith singu\\Downloads\\Corvus\\data\\corvus_vectors.jsonl",
+      "entries": 1663,
+      "size_bytes": 2699571,
+      "build_time_seconds": 0.096936
+    },
+    "ungated": {
+      "path": "C:\\Users\\Harshith singu\\Downloads\\Corvus\\results\\track_a_vectors_ungated.jsonl",
+      "entries": 8534,
+      "size_bytes": 13706161,
+      "build_time_seconds": 0.472653
+    }
+  },
+  "keyframe_tau_sweep": [
+    {
+      "tau": 0.15,
+      "keyframes": 1663,
+      "index_size_bytes": 2699571,
+      "build_time_seconds": 0.588864,
+      "ground_truth_event_recall_after_gating": 0.7143,
+      "ground_truth_events_retained": 5,
+      "ground_truth_events_total": 7
+    },
+    {
+      "tau": 0.25,
+      "keyframes": 1663,
+      "index_size_bytes": 2699571,
+      "build_time_seconds": 0.60314,
+      "ground_truth_event_recall_after_gating": 0.7143,
+      "ground_truth_events_retained": 5,
+      "ground_truth_events_total": 7
+    },
+    {
+      "tau": 0.35,
+      "keyframes": 1663,
+      "index_size_bytes": 2699571,
+      "build_time_seconds": 0.586477,
+      "ground_truth_event_recall_after_gating": 0.7143,
+      "ground_truth_events_retained": 5,
+      "ground_truth_events_total": 7
+    },
+    {
+      "tau": 0.6,
+      "keyframes": 1663,
+      "index_size_bytes": 2699571,
+      "build_time_seconds": 0.575295,
+      "ground_truth_event_recall_after_gating": 0.7143,
+      "ground_truth_events_retained": 5,
+      "ground_truth_events_total": 7
+    }
+  ]
+}

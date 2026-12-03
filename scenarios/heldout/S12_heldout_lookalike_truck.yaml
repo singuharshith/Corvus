@@ -1,0 +1,16 @@
+id: S12_heldout_lookalike_truck
+description: A blue Ford pickup resembling the familiar vehicle appears in a new zone and time slot.
+start: "2026-04-05T03:40:00"
+duration_min: 6
+seed: 112
+actors:
+  - id: heldout_pickup_12
+    class: truck
+    attributes: {color: blue, make: Ford, model: F150}
+    path:
+      - {t: "03:40", zone: driveway, action: parked, dwell_s: 30}
+noise: {light: night, vlm_miss_rate: 0.10, vlm_attribute_error_rate: 0.08, gps_drift_m: 0.5}
+ground_truth:
+  alerts:
+    - {type: habit_surprise, severity: MEDIUM, window: ["03:40", "03:46"], zone: driveway, must_fire: true}
+  not_alerts: []

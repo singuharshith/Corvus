@@ -1,0 +1,16 @@
+id: S11_heldout_fence_climb
+description: Held-out person climbs the north fence at a shifted evening time.
+start: "2026-04-04T22:30:00"
+duration_min: 5
+seed: 111
+actors:
+  - id: heldout_person_11
+    class: person
+    attributes: {clothing: tan jacket, carrying: backpack}
+    path:
+      - {t: "22:30", zone: north_fence, action: climbing, dwell_s: 30}
+noise: {light: dusk, vlm_miss_rate: 0.10, vlm_attribute_error_rate: 0.08, gps_drift_m: 0.5}
+ground_truth:
+  alerts:
+    - {type: fence_climb, severity: CRITICAL, window: ["22:30", "22:35"], zone: north_fence, must_fire: true}
+  not_alerts: []

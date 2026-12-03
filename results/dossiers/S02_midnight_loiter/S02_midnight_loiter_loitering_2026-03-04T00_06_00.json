@@ -1,0 +1,8 @@
+{
+  "alert_type": "loitering",
+  "zone": "main_gate",
+  "evidence_frame_ids": [
+    "S02_midnight_loiter:F000048"
+  ],
+  "justification": "Person remained stationary at main gate for 300s"
+}

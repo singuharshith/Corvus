@@ -1,0 +1,8 @@
+{
+  "alert_type": "habit_surprise",
+  "zone": "garage",
+  "evidence_frame_ids": [
+    "S10_two_visits_truck:F001575"
+  ],
+  "justification": "Truck at unusual hour (surprise=1.00)"
+}

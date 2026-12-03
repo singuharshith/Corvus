@@ -1,0 +1,21 @@
+id: S01_normal_day
+description: Routine-only day with no security incidents.
+start: "2026-03-02T07:00:00"
+duration_min: 720
+seed: 1
+actors:
+  - id: resident_white_honda
+    class: car
+    attributes: {color: white, make: Honda, model: City}
+    path:
+      - {t: "08:30", zone: driveway, action: leaving}
+      - {t: "18:45", zone: driveway, action: entering}
+  - id: stray_cat
+    class: animal
+    attributes: {color: gray}
+    path:
+      - {t: "19:20", zone: backyard, action: walking}
+noise: {light: dusk, vlm_miss_rate: 0.05, vlm_attribute_error_rate: 0.05, gps_drift_m: 0.5}
+ground_truth:
+  alerts: []
+  not_alerts: [{type: person_loitering, zone: main_gate}]

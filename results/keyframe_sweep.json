@@ -1,0 +1,442 @@
+{
+  "baseline_tau": 0.35,
+  "baseline_max_gap_s": 60,
+  "baseline_keyframes": 1665,
+  "baseline_trigger_counts": {
+    "first_frame": 11,
+    "set_change": 178,
+    "max_gap_s": 1243,
+    "zone_change": 536,
+    "embedding_distance": 61,
+    "alert_trigger": 9
+  },
+  "legacy_gate_trigger_counts": {
+    "first_frame": 11,
+    "legacy_scene_tuple_change": 664,
+    "max_gap_s": 1243,
+    "set_change": 178,
+    "embedding_distance": 62,
+    "zone_change": 536,
+    "alert_trigger": 9
+  },
+  "tau_sweep": [
+    {
+      "tau": 0.0,
+      "max_gap_s": 60,
+      "mode": "full_gate",
+      "keyframes": 1665,
+      "index_size_bytes": 2702719,
+      "build_time_seconds": 0.615347,
+      "vector_build_time_seconds": 0.100727,
+      "trigger_counts": {
+        "first_frame": 11,
+        "set_change": 178,
+        "embedding_distance": 71,
+        "max_gap_s": 1243,
+        "zone_change": 536,
+        "alert_trigger": 9
+      },
+      "ground_truth_event_recall_after_gating": 0.9091,
+      "ground_truth_events_retained": 10,
+      "ground_truth_events_total": 11
+    },
+    {
+      "tau": 0.05,
+      "max_gap_s": 60,
+      "mode": "full_gate",
+      "keyframes": 1665,
+      "index_size_bytes": 2702719,
+      "build_time_seconds": 0.651452,
+      "vector_build_time_seconds": 0.096739,
+      "trigger_counts": {
+        "first_frame": 11,
+        "set_change": 178,
+        "embedding_distance": 71,
+        "max_gap_s": 1243,
+        "zone_change": 536,
+        "alert_trigger": 9
+      },
+      "ground_truth_event_recall_after_gating": 0.9091,
+      "ground_truth_events_retained": 10,
+      "ground_truth_events_total": 11
+    },
+    {
+      "tau": 0.15,
+      "max_gap_s": 60,
+      "mode": "full_gate",
+      "keyframes": 1665,
+      "index_size_bytes": 2702719,
+      "build_time_seconds": 0.598029,
+      "vector_build_time_seconds": 0.095581,
+      "trigger_counts": {
+        "first_frame": 11,
+        "set_change": 178,
+        "max_gap_s": 1243,
+        "zone_change": 536,
+        "embedding_distance": 62,
+        "alert_trigger": 9
+      },
+      "ground_truth_event_recall_after_gating": 0.9091,
+      "ground_truth_events_retained": 10,
+      "ground_truth_events_total": 11
+    },
+    {
+      "tau": 0.35,
+      "max_gap_s": 60,
+      "mode": "full_gate",
+      "keyframes": 1665,
+      "index_size_bytes": 2702719,
+      "build_time_seconds": 0.603501,
+      "vector_build_time_seconds": 0.098012,
+      "trigger_counts": {
+        "first_frame": 11,
+        "set_change": 178,
+        "max_gap_s": 1243,
+        "zone_change": 536,
+        "embedding_distance": 61,
+        "alert_trigger": 9
+      },
+      "ground_truth_event_recall_after_gating": 0.9091,
+      "ground_truth_events_retained": 10,
+      "ground_truth_events_total": 11
+    },
+    {
+      "tau": 0.75,
+      "max_gap_s": 60,
+      "mode": "full_gate",
+      "keyframes": 1665,
+      "index_size_bytes": 2702719,
+      "build_time_seconds": 0.604927,
+      "vector_build_time_seconds": 0.095461,
+      "trigger_counts": {
+        "first_frame": 11,
+        "set_change": 178,
+        "max_gap_s": 1243,
+        "zone_change": 536,
+        "embedding_distance": 41,
+        "alert_trigger": 9
+      },
+      "ground_truth_event_recall_after_gating": 0.9091,
+      "ground_truth_events_retained": 10,
+      "ground_truth_events_total": 11
+    },
+    {
+      "tau": 1.5,
+      "max_gap_s": 60,
+      "mode": "full_gate",
+      "keyframes": 1665,
+      "index_size_bytes": 2702719,
+      "build_time_seconds": 0.619286,
+      "vector_build_time_seconds": 0.095165,
+      "trigger_counts": {
+        "first_frame": 11,
+        "set_change": 178,
+        "max_gap_s": 1243,
+        "zone_change": 536,
+        "alert_trigger": 9
+      },
+      "ground_truth_event_recall_after_gating": 0.9091,
+      "ground_truth_events_retained": 10,
+      "ground_truth_events_total": 11
+    },
+    {
+      "tau": 2.0,
+      "max_gap_s": 60,
+      "mode": "full_gate",
+      "keyframes": 1665,
+      "index_size_bytes": 2702719,
+      "build_time_seconds": 0.604027,
+      "vector_build_time_seconds": 0.09678,
+      "trigger_counts": {
+        "first_frame": 11,
+        "set_change": 178,
+        "max_gap_s": 1243,
+        "zone_change": 536,
+        "alert_trigger": 9
+      },
+      "ground_truth_event_recall_after_gating": 0.9091,
+      "ground_truth_events_retained": 10,
+      "ground_truth_events_total": 11
+    }
+  ],
+  "tau_only_sweep": [
+    {
+      "tau": 0.0,
+      "max_gap_s": 1000000000,
+      "mode": "embedding_only",
+      "keyframes": 82,
+      "index_size_bytes": 148206,
+      "build_time_seconds": 0.502819,
+      "vector_build_time_seconds": 0.005813,
+      "trigger_counts": {
+        "first_frame": 11,
+        "embedding_distance": 71
+      },
+      "ground_truth_event_recall_after_gating": 0.6364,
+      "ground_truth_events_retained": 7,
+      "ground_truth_events_total": 11
+    },
+    {
+      "tau": 0.05,
+      "max_gap_s": 1000000000,
+      "mode": "embedding_only",
+      "keyframes": 82,
+      "index_size_bytes": 148206,
+      "build_time_seconds": 0.516987,
+      "vector_build_time_seconds": 0.005854,
+      "trigger_counts": {
+        "first_frame": 11,
+        "embedding_distance": 71
+      },
+      "ground_truth_event_recall_after_gating": 0.6364,
+      "ground_truth_events_retained": 7,
+      "ground_truth_events_total": 11
+    },
+    {
+      "tau": 0.15,
+      "max_gap_s": 1000000000,
+      "mode": "embedding_only",
+      "keyframes": 73,
+      "index_size_bytes": 130870,
+      "build_time_seconds": 0.511884,
+      "vector_build_time_seconds": 0.00538,
+      "trigger_counts": {
+        "first_frame": 11,
+        "embedding_distance": 62
+      },
+      "ground_truth_event_recall_after_gating": 0.6364,
+      "ground_truth_events_retained": 7,
+      "ground_truth_events_total": 11
+    },
+    {
+      "tau": 0.35,
+      "max_gap_s": 1000000000,
+      "mode": "embedding_only",
+      "keyframes": 72,
+      "index_size_bytes": 128884,
+      "build_time_seconds": 0.501289,
+      "vector_build_time_seconds": 0.005091,
+      "trigger_counts": {
+        "first_frame": 11,
+        "embedding_distance": 61
+      },
+      "ground_truth_event_recall_after_gating": 0.6364,
+      "ground_truth_events_retained": 7,
+      "ground_truth_events_total": 11
+    },
+    {
+      "tau": 0.75,
+      "max_gap_s": 1000000000,
+      "mode": "embedding_only",
+      "keyframes": 52,
+      "index_size_bytes": 90582,
+      "build_time_seconds": 0.495792,
+      "vector_build_time_seconds": 0.004825,
+      "trigger_counts": {
+        "first_frame": 11,
+        "embedding_distance": 41
+      },
+      "ground_truth_event_recall_after_gating": 0.6364,
+      "ground_truth_events_retained": 7,
+      "ground_truth_events_total": 11
+    },
+    {
+      "tau": 1.5,
+      "max_gap_s": 1000000000,
+      "mode": "embedding_only",
+      "keyframes": 11,
+      "index_size_bytes": 18037,
+      "build_time_seconds": 0.501579,
+      "vector_build_time_seconds": 0.001146,
+      "trigger_counts": {
+        "first_frame": 11
+      },
+      "ground_truth_event_recall_after_gating": 0.0909,
+      "ground_truth_events_retained": 1,
+      "ground_truth_events_total": 11
+    },
+    {
+      "tau": 2.0,
+      "max_gap_s": 1000000000,
+      "mode": "embedding_only",
+      "keyframes": 11,
+      "index_size_bytes": 18037,
+      "build_time_seconds": 0.505309,
+      "vector_build_time_seconds": 0.001332,
+      "trigger_counts": {
+        "first_frame": 11
+      },
+      "ground_truth_event_recall_after_gating": 0.0909,
+      "ground_truth_events_retained": 1,
+      "ground_truth_events_total": 11
+    }
+  ],
+  "max_gap_s_sweep": [
+    {
+      "max_gap_s": 10,
+      "tau": 0.35,
+      "mode": "full_gate",
+      "keyframes": 8534,
+      "index_size_bytes": 13706161,
+      "build_time_seconds": 1.058981,
+      "vector_build_time_seconds": 0.511323,
+      "trigger_counts": {
+        "first_frame": 11,
+        "set_change": 178,
+        "max_gap_s": 8523,
+        "zone_change": 536,
+        "embedding_distance": 61,
+        "alert_trigger": 9
+      },
+      "ground_truth_event_recall_after_gating": 0.9091,
+      "ground_truth_events_retained": 10,
+      "ground_truth_events_total": 11
+    },
+    {
+      "max_gap_s": 30,
+      "tau": 0.35,
+      "mode": "full_gate",
+      "keyframes": 3054,
+      "index_size_bytes": 4926305,
+      "build_time_seconds": 0.734238,
+      "vector_build_time_seconds": 0.18242,
+      "trigger_counts": {
+        "first_frame": 11,
+        "set_change": 178,
+        "max_gap_s": 2664,
+        "zone_change": 536,
+        "embedding_distance": 61,
+        "alert_trigger": 9
+      },
+      "ground_truth_event_recall_after_gating": 0.9091,
+      "ground_truth_events_retained": 10,
+      "ground_truth_events_total": 11
+    },
+    {
+      "max_gap_s": 60,
+      "tau": 0.35,
+      "mode": "full_gate",
+      "keyframes": 1665,
+      "index_size_bytes": 2702719,
+      "build_time_seconds": 0.614891,
+      "vector_build_time_seconds": 0.097081,
+      "trigger_counts": {
+        "first_frame": 11,
+        "set_change": 178,
+        "max_gap_s": 1243,
+        "zone_change": 536,
+        "embedding_distance": 61,
+        "alert_trigger": 9
+      },
+      "ground_truth_event_recall_after_gating": 0.9091,
+      "ground_truth_events_retained": 10,
+      "ground_truth_events_total": 11
+    },
+    {
+      "max_gap_s": 120,
+      "tau": 0.35,
+      "mode": "full_gate",
+      "keyframes": 1074,
+      "index_size_bytes": 1756006,
+      "build_time_seconds": 0.581331,
+      "vector_build_time_seconds": 0.06156,
+      "trigger_counts": {
+        "first_frame": 11,
+        "set_change": 178,
+        "max_gap_s": 444,
+        "zone_change": 536,
+        "embedding_distance": 61,
+        "alert_trigger": 9
+      },
+      "ground_truth_event_recall_after_gating": 0.9091,
+      "ground_truth_events_retained": 10,
+      "ground_truth_events_total": 11
+    },
+    {
+      "max_gap_s": 300,
+      "tau": 0.35,
+      "mode": "full_gate",
+      "keyframes": 688,
+      "index_size_bytes": 1139616,
+      "build_time_seconds": 0.548843,
+      "vector_build_time_seconds": 0.04057,
+      "trigger_counts": {
+        "first_frame": 11,
+        "set_change": 178,
+        "max_gap_s": 101,
+        "zone_change": 536,
+        "embedding_distance": 61,
+        "alert_trigger": 9
+      },
+      "ground_truth_event_recall_after_gating": 0.9091,
+      "ground_truth_events_retained": 10,
+      "ground_truth_events_total": 11
+    }
+  ],
+  "trigger_counts_overlap": true,
+  "legacy_v1_trigger_counts": {
+    "first_frame": 11,
+    "legacy_scene_tuple_change": 658,
+    "max_gap_s": 1247,
+    "set_change": 178,
+    "embedding_distance": 61,
+    "zone_change": 530,
+    "alert_trigger": 5
+  },
+  "legacy_v1_tau_counts": [
+    {
+      "tau": 0.15,
+      "keyframes": 1663
+    },
+    {
+      "tau": 0.25,
+      "keyframes": 1663
+    },
+    {
+      "tau": 0.35,
+      "keyframes": 1663
+    },
+    {
+      "tau": 0.6,
+      "keyframes": 1663
+    }
+  ],
+  "v1_report_tau_sweep": [
+    {
+      "tau": 0.15,
+      "keyframes": 1663,
+      "index_size_bytes": 2699571,
+      "build_time_seconds": 0.588864,
+      "ground_truth_event_recall_after_gating": 0.7143,
+      "ground_truth_events_retained": 5,
+      "ground_truth_events_total": 7
+    },
+    {
+      "tau": 0.25,
+      "keyframes": 1663,
+      "index_size_bytes": 2699571,
+      "build_time_seconds": 0.60314,
+      "ground_truth_event_recall_after_gating": 0.7143,
+      "ground_truth_events_retained": 5,
+      "ground_truth_events_total": 7
+    },
+    {
+      "tau": 0.35,
+      "keyframes": 1663,
+      "index_size_bytes": 2699571,
+      "build_time_seconds": 0.586477,
+      "ground_truth_event_recall_after_gating": 0.7143,
+      "ground_truth_events_retained": 5,
+      "ground_truth_events_total": 7
+    },
+    {
+      "tau": 0.6,
+      "keyframes": 1663,
+      "index_size_bytes": 2699571,
+      "build_time_seconds": 0.575295,
+      "ground_truth_event_recall_after_gating": 0.7143,
+      "ground_truth_events_retained": 5,
+      "ground_truth_events_total": 7
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+hypotheses:
+  casing:
+    prior: 0.05
+    evidence:
+      repeated_gate_visit: 0.35
+      approach_retreat: 0.30
+      night: 0.20
+  loitering:
+    prior: 0.10
+    evidence:
+      sustained_stationary: 0.40
+      restricted_hours: 0.25
+  delivery:
+    prior: 0.20
+    evidence:
+      known_schedule: 0.50
+      known_vehicle: 0.30
+  resident:
+    prior: 0.25
+    evidence:
+      known_entity: 0.45
+      known_hours: 0.25

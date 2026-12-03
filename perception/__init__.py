@@ -1,0 +1,1 @@
+"""Structured frame perception package."""

@@ -1,0 +1,19 @@
+coordinate_units: meters
+zones:
+  dock: {polygon: [[0, 0], [10, 0], [10, 10], [0, 10]], sensitivity: 0, restricted_hours: []}
+  main_gate: {polygon: [[10, 35], [25, 35], [25, 50], [10, 50]], sensitivity: 3, restricted_hours: ["22:00-05:00"]}
+  driveway: {polygon: [[25, 20], [45, 20], [45, 40], [25, 40]], sensitivity: 1, restricted_hours: []}
+  garage: {polygon: [[45, 20], [65, 20], [65, 40], [45, 40]], sensitivity: 2, restricted_hours: []}
+  front_yard: {polygon: [[25, 40], [65, 40], [65, 60], [25, 60]], sensitivity: 1, restricted_hours: []}
+  backyard: {polygon: [[65, 0], [95, 0], [95, 40], [65, 40]], sensitivity: 2, restricted_hours: []}
+  north_fence: {polygon: [[0, 60], [100, 60], [100, 75], [0, 75]], sensitivity: 3, restricted_hours: []}
+  east_perimeter: {polygon: [[95, 40], [100, 40], [100, 60], [95, 60]], sensitivity: 2, restricted_hours: []}
+patrol_route:
+  - [5, 5]
+  - [17, 43]
+  - [35, 30]
+  - [55, 30]
+  - [75, 20]
+  - [97, 50]
+  - [50, 68]
+  - [5, 5]

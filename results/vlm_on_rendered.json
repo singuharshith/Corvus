@@ -1,0 +1,78 @@
+{
+  "status": "completed_cached_only",
+  "model": "qwen/qwen3.8-27b",
+  "frames_selected": 60,
+  "frames_processed": 23,
+  "valid_json_responses": 22,
+  "answered_invocations": 22,
+  "rate_limited_invocations": 1,
+  "original_http_attempt_count": null,
+  "original_rate_limited_http_count": null,
+  "cache_hits": 22,
+  "api_preflight": "skipped_cached_only",
+  "cached_only": true,
+  "api_calls": 0,
+  "metrics": {
+    "object_recall": 0.0,
+    "class_accuracy": null,
+    "color_attribute_accuracy": 0.0,
+    "hallucination_rate": null,
+    "unknown_rate": null,
+    "json_validity": 1.0,
+    "json_validity_denominator": "answered_invocations",
+    "median_latency_ms": null,
+    "class_accuracy_source": "YOLO-owned class; VLM schema cannot change a track class"
+  },
+  "examples": [
+    {
+      "scenario": "S02_midnight_loiter",
+      "frame_id": "S02_midnight_loiter:F000000",
+      "ground_truth_classes": [],
+      "caption": "A dark scene showing a grid of rectangular panels with a 'DRONE' label in the lower-left corner."
+    },
+    {
+      "scenario": "S02_midnight_loiter",
+      "frame_id": "S02_midnight_loiter:F000018",
+      "ground_truth_classes": [
+        "person"
+      ],
+      "caption": "A dark scene showing a floor plan layout with a drone marker."
+    },
+    {
+      "scenario": "S02_midnight_loiter",
+      "frame_id": "S02_midnight_loiter:F000028",
+      "ground_truth_classes": [
+        "person"
+      ],
+      "caption": "A dark, low-light view of a building layout with a drone marker visible."
+    },
+    {
+      "scenario": "S02_midnight_loiter",
+      "frame_id": "S02_midnight_loiter:F000038",
+      "ground_truth_classes": [
+        "person"
+      ],
+      "caption": "A dark, low-light view of a building layout with a drone marker and a light source."
+    },
+    {
+      "scenario": "S02_midnight_loiter",
+      "frame_id": "S02_midnight_loiter:F000048",
+      "ground_truth_classes": [
+        "person"
+      ],
+      "caption": "A dark indoor floor plan view showing a drone marker and a location pin."
+    }
+  ],
+  "note": "Scored exactly 22 valid cached responses offline; no rendered frame was sent to the provider. JSON validity is 22/22 answered invocations (100%), excluding the one quota-limited invocation. The original HTTP retry-attempt counts were not retained. Fresh successful-call latency is unavailable.",
+  "scenarios": [
+    "S02_midnight_loiter",
+    "S03_slow_casing",
+    "S04_lookalike_truck",
+    "S05_cat_at_night",
+    "S10_two_visits_truck",
+    "S11_heldout_fence_climb",
+    "S12_heldout_lookalike_truck",
+    "S13_heldout_animal_night",
+    "S14_heldout_daytime_car"
+  ]
+}

@@ -1,0 +1,14 @@
+id: S08_sensor_dropout
+description: Telemetry stops arriving for longer than the sensor-gap threshold.
+start: "2026-03-13T12:00:00"
+duration_min: 20
+seed: 8
+actors: []
+telemetry:
+  dropout_start_s: 300
+  dropout_duration_s: 90
+noise: {light: day, vlm_miss_rate: 0.05, vlm_attribute_error_rate: 0.05, gps_drift_m: 1.0}
+ground_truth:
+  alerts:
+    - {type: telemetry_dropout, severity: MEDIUM, window: ["12:05", "12:10"], zone: unknown, must_fire: true}
+  not_alerts: []

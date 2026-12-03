@@ -1,0 +1,15 @@
+id: S05_cat_at_night
+description: A stray cat appears in the backyard at night.
+start: "2026-03-10T00:55:00"
+duration_min: 20
+seed: 5
+actors:
+  - id: cat_1
+    class: animal
+    attributes: {color: gray}
+    path:
+      - {t: "01:00", zone: backyard, action: walking, dwell_s: 300}
+noise: {light: night, vlm_miss_rate: 0.15, vlm_attribute_error_rate: 0.10, gps_drift_m: 0.5}
+ground_truth:
+  alerts: []
+  not_alerts: [{type: person_loitering, zone: backyard}]

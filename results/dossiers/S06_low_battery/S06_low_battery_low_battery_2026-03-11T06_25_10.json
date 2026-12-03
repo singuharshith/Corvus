@@ -1,0 +1,8 @@
+{
+  "alert_type": "low_battery",
+  "zone": "dock",
+  "evidence_frame_ids": [
+    "S06_low_battery:F000151"
+  ],
+  "justification": "Battery at 24.9%"
+}

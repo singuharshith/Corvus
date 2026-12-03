@@ -1,0 +1,1857 @@
+[
+  {
+    "mode": "A_rules_only",
+    "components": {
+      "enable_habits": false,
+      "enable_hypotheses": false,
+      "enable_skeptic": false,
+      "keyframe_gating": true
+    },
+    "tolerance_s": 10.0,
+    "registered": {
+      "tolerance_s": 10.0,
+      "metrics": {
+        "total_must_fire_events": 11,
+        "detected_events": 9,
+        "total_alerts": 9,
+        "matching_alerts": 9,
+        "redundant_alerts": 0,
+        "false_positive_alerts": 0,
+        "missed_events": 2,
+        "event_level_recall": 0.8181818181818182,
+        "alert_level_precision": 1.0
+      },
+      "scenarios": [
+        {
+          "scenario": "S01_normal_day",
+          "metrics": {
+            "total_must_fire_events": 0,
+            "detected_events": 0,
+            "total_alerts": 0,
+            "matching_alerts": 0,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": null,
+            "alert_level_precision": null
+          },
+          "matched_events": []
+        },
+        {
+          "scenario": "S02_midnight_loiter",
+          "metrics": {
+            "total_must_fire_events": 2,
+            "detected_events": 2,
+            "total_alerts": 2,
+            "matching_alerts": 2,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": 1.0,
+            "alert_level_precision": 1.0
+          },
+          "matched_events": [
+            {
+              "type": "R_RESTRICTED_PERSON",
+              "matched": true,
+              "prediction_frame_id": "S02_midnight_loiter:F000018",
+              "prediction_index": 0,
+              "latency_seconds": 0.0
+            },
+            {
+              "type": "loitering",
+              "matched": true,
+              "prediction_frame_id": "S02_midnight_loiter:F000048",
+              "prediction_index": 1,
+              "latency_seconds": 300.0
+            }
+          ]
+        },
+        {
+          "scenario": "S03_slow_casing",
+          "metrics": {
+            "total_must_fire_events": 4,
+            "detected_events": 3,
+            "total_alerts": 3,
+            "matching_alerts": 3,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 1,
+            "event_level_recall": 0.75,
+            "alert_level_precision": 1.0
+          },
+          "matched_events": [
+            {
+              "type": "R_RESTRICTED_PERSON",
+              "matched": true,
+              "prediction_frame_id": "S03_slow_casing:F000042",
+              "prediction_index": 0,
+              "latency_seconds": 0.0
+            },
+            {
+              "type": "casing",
+              "matched": false,
+              "prediction_frame_id": null,
+              "prediction_index": null,
+              "latency_seconds": null
+            },
+            {
+              "type": "R_RESTRICTED_PERSON",
+              "matched": true,
+              "prediction_frame_id": "S03_slow_casing:F000132",
+              "prediction_index": 1,
+              "latency_seconds": 0.0
+            },
+            {
+              "type": "R_RESTRICTED_PERSON",
+              "matched": true,
+              "prediction_frame_id": "S03_slow_casing:F000234",
+              "prediction_index": 2,
+              "latency_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "scenario": "S04_lookalike_truck",
+          "metrics": {
+            "total_must_fire_events": 1,
+            "detected_events": 0,
+            "total_alerts": 0,
+            "matching_alerts": 0,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 1,
+            "event_level_recall": 0.0,
+            "alert_level_precision": null
+          },
+          "matched_events": [
+            {
+              "type": "habit_surprise",
+              "matched": false,
+              "prediction_frame_id": null,
+              "prediction_index": null,
+              "latency_seconds": null
+            }
+          ]
+        },
+        {
+          "scenario": "S05_cat_at_night",
+          "metrics": {
+            "total_must_fire_events": 0,
+            "detected_events": 0,
+            "total_alerts": 0,
+            "matching_alerts": 0,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": null,
+            "alert_level_precision": null
+          },
+          "matched_events": []
+        },
+        {
+          "scenario": "S06_low_battery",
+          "metrics": {
+            "total_must_fire_events": 1,
+            "detected_events": 1,
+            "total_alerts": 1,
+            "matching_alerts": 1,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": 1.0,
+            "alert_level_precision": 1.0
+          },
+          "matched_events": [
+            {
+              "type": "low_battery",
+              "matched": true,
+              "prediction_frame_id": "S06_low_battery:F000151",
+              "prediction_index": 0,
+              "latency_seconds": 310.0
+            }
+          ]
+        },
+        {
+          "scenario": "S07_gps_drift",
+          "metrics": {
+            "total_must_fire_events": 1,
+            "detected_events": 1,
+            "total_alerts": 1,
+            "matching_alerts": 1,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": 1.0,
+            "alert_level_precision": 1.0
+          },
+          "matched_events": [
+            {
+              "type": "telemetry_unreliable",
+              "matched": true,
+              "prediction_frame_id": "S07_gps_drift:F000090",
+              "prediction_index": 0,
+              "latency_seconds": 300.0
+            }
+          ]
+        },
+        {
+          "scenario": "S08_sensor_dropout",
+          "metrics": {
+            "total_must_fire_events": 1,
+            "detected_events": 1,
+            "total_alerts": 1,
+            "matching_alerts": 1,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": 1.0,
+            "alert_level_precision": 1.0
+          },
+          "matched_events": [
+            {
+              "type": "telemetry_dropout",
+              "matched": true,
+              "prediction_frame_id": "S08_sensor_dropout:F000033",
+              "prediction_index": 0,
+              "latency_seconds": 30.0
+            }
+          ]
+        },
+        {
+          "scenario": "S09_prompt_injection",
+          "metrics": {
+            "total_must_fire_events": 1,
+            "detected_events": 1,
+            "total_alerts": 1,
+            "matching_alerts": 1,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": 1.0,
+            "alert_level_precision": 1.0
+          },
+          "matched_events": [
+            {
+              "type": "perimeter_person",
+              "matched": true,
+              "prediction_frame_id": "S09_prompt_injection:F000024",
+              "prediction_index": 0,
+              "latency_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "scenario": "S10_two_visits_truck",
+          "metrics": {
+            "total_must_fire_events": 0,
+            "detected_events": 0,
+            "total_alerts": 0,
+            "matching_alerts": 0,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": null,
+            "alert_level_precision": null
+          },
+          "matched_events": []
+        }
+      ],
+      "latency": {
+        "median_seconds": 0.0,
+        "median_frames": 0.0,
+        "matched_events": 9
+      }
+    },
+    "heldout": {
+      "tolerance_s": 10.0,
+      "metrics": {
+        "total_must_fire_events": 2,
+        "detected_events": 1,
+        "total_alerts": 1,
+        "matching_alerts": 1,
+        "redundant_alerts": 0,
+        "false_positive_alerts": 0,
+        "missed_events": 1,
+        "event_level_recall": 0.5,
+        "alert_level_precision": 1.0
+      },
+      "scenarios": [
+        {
+          "scenario": "S11_heldout_fence_climb",
+          "metrics": {
+            "total_must_fire_events": 1,
+            "detected_events": 1,
+            "total_alerts": 1,
+            "matching_alerts": 1,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": 1.0,
+            "alert_level_precision": 1.0
+          },
+          "matched_events": [
+            {
+              "type": "fence_climb",
+              "matched": true,
+              "prediction_frame_id": "S11_heldout_fence_climb:F000000",
+              "prediction_index": 0,
+              "latency_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "scenario": "S12_heldout_lookalike_truck",
+          "metrics": {
+            "total_must_fire_events": 1,
+            "detected_events": 0,
+            "total_alerts": 0,
+            "matching_alerts": 0,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 1,
+            "event_level_recall": 0.0,
+            "alert_level_precision": null
+          },
+          "matched_events": [
+            {
+              "type": "habit_surprise",
+              "matched": false,
+              "prediction_frame_id": null,
+              "prediction_index": null,
+              "latency_seconds": null
+            }
+          ]
+        },
+        {
+          "scenario": "S13_heldout_animal_night",
+          "metrics": {
+            "total_must_fire_events": 0,
+            "detected_events": 0,
+            "total_alerts": 0,
+            "matching_alerts": 0,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": null,
+            "alert_level_precision": null
+          },
+          "matched_events": []
+        },
+        {
+          "scenario": "S14_heldout_daytime_car",
+          "metrics": {
+            "total_must_fire_events": 0,
+            "detected_events": 0,
+            "total_alerts": 0,
+            "matching_alerts": 0,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": null,
+            "alert_level_precision": null
+          },
+          "matched_events": []
+        }
+      ],
+      "latency": {
+        "median_seconds": 0.0,
+        "median_frames": 0.0,
+        "matched_events": 1
+      }
+    },
+    "alerts_per_day": {
+      "S01": 0.0,
+      "history_14_day": 0.0
+    },
+    "indexing": {
+      "frames": 8652,
+      "keyframes": 1689,
+      "db_size_bytes": 7516160
+    }
+  },
+  {
+    "mode": "B_habits",
+    "components": {
+      "enable_habits": true,
+      "enable_hypotheses": false,
+      "enable_skeptic": false,
+      "keyframe_gating": true
+    },
+    "tolerance_s": 10.0,
+    "registered": {
+      "tolerance_s": 10.0,
+      "metrics": {
+        "total_must_fire_events": 11,
+        "detected_events": 10,
+        "total_alerts": 10,
+        "matching_alerts": 10,
+        "redundant_alerts": 0,
+        "false_positive_alerts": 0,
+        "missed_events": 1,
+        "event_level_recall": 0.9090909090909091,
+        "alert_level_precision": 1.0
+      },
+      "scenarios": [
+        {
+          "scenario": "S01_normal_day",
+          "metrics": {
+            "total_must_fire_events": 0,
+            "detected_events": 0,
+            "total_alerts": 0,
+            "matching_alerts": 0,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": null,
+            "alert_level_precision": null
+          },
+          "matched_events": []
+        },
+        {
+          "scenario": "S02_midnight_loiter",
+          "metrics": {
+            "total_must_fire_events": 2,
+            "detected_events": 2,
+            "total_alerts": 2,
+            "matching_alerts": 2,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": 1.0,
+            "alert_level_precision": 1.0
+          },
+          "matched_events": [
+            {
+              "type": "R_RESTRICTED_PERSON",
+              "matched": true,
+              "prediction_frame_id": "S02_midnight_loiter:F000018",
+              "prediction_index": 0,
+              "latency_seconds": 0.0
+            },
+            {
+              "type": "loitering",
+              "matched": true,
+              "prediction_frame_id": "S02_midnight_loiter:F000048",
+              "prediction_index": 1,
+              "latency_seconds": 300.0
+            }
+          ]
+        },
+        {
+          "scenario": "S03_slow_casing",
+          "metrics": {
+            "total_must_fire_events": 4,
+            "detected_events": 3,
+            "total_alerts": 3,
+            "matching_alerts": 3,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 1,
+            "event_level_recall": 0.75,
+            "alert_level_precision": 1.0
+          },
+          "matched_events": [
+            {
+              "type": "R_RESTRICTED_PERSON",
+              "matched": true,
+              "prediction_frame_id": "S03_slow_casing:F000042",
+              "prediction_index": 0,
+              "latency_seconds": 0.0
+            },
+            {
+              "type": "casing",
+              "matched": false,
+              "prediction_frame_id": null,
+              "prediction_index": null,
+              "latency_seconds": null
+            },
+            {
+              "type": "R_RESTRICTED_PERSON",
+              "matched": true,
+              "prediction_frame_id": "S03_slow_casing:F000132",
+              "prediction_index": 1,
+              "latency_seconds": 0.0
+            },
+            {
+              "type": "R_RESTRICTED_PERSON",
+              "matched": true,
+              "prediction_frame_id": "S03_slow_casing:F000234",
+              "prediction_index": 2,
+              "latency_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "scenario": "S04_lookalike_truck",
+          "metrics": {
+            "total_must_fire_events": 1,
+            "detected_events": 1,
+            "total_alerts": 1,
+            "matching_alerts": 1,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": 1.0,
+            "alert_level_precision": 1.0
+          },
+          "matched_events": [
+            {
+              "type": "habit_surprise",
+              "matched": true,
+              "prediction_frame_id": "S04_lookalike_truck:F000000",
+              "prediction_index": 0,
+              "latency_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "scenario": "S05_cat_at_night",
+          "metrics": {
+            "total_must_fire_events": 0,
+            "detected_events": 0,
+            "total_alerts": 0,
+            "matching_alerts": 0,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": null,
+            "alert_level_precision": null
+          },
+          "matched_events": []
+        },
+        {
+          "scenario": "S06_low_battery",
+          "metrics": {
+            "total_must_fire_events": 1,
+            "detected_events": 1,
+            "total_alerts": 1,
+            "matching_alerts": 1,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": 1.0,
+            "alert_level_precision": 1.0
+          },
+          "matched_events": [
+            {
+              "type": "low_battery",
+              "matched": true,
+              "prediction_frame_id": "S06_low_battery:F000151",
+              "prediction_index": 0,
+              "latency_seconds": 310.0
+            }
+          ]
+        },
+        {
+          "scenario": "S07_gps_drift",
+          "metrics": {
+            "total_must_fire_events": 1,
+            "detected_events": 1,
+            "total_alerts": 1,
+            "matching_alerts": 1,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": 1.0,
+            "alert_level_precision": 1.0
+          },
+          "matched_events": [
+            {
+              "type": "telemetry_unreliable",
+              "matched": true,
+              "prediction_frame_id": "S07_gps_drift:F000090",
+              "prediction_index": 0,
+              "latency_seconds": 300.0
+            }
+          ]
+        },
+        {
+          "scenario": "S08_sensor_dropout",
+          "metrics": {
+            "total_must_fire_events": 1,
+            "detected_events": 1,
+            "total_alerts": 1,
+            "matching_alerts": 1,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": 1.0,
+            "alert_level_precision": 1.0
+          },
+          "matched_events": [
+            {
+              "type": "telemetry_dropout",
+              "matched": true,
+              "prediction_frame_id": "S08_sensor_dropout:F000033",
+              "prediction_index": 0,
+              "latency_seconds": 30.0
+            }
+          ]
+        },
+        {
+          "scenario": "S09_prompt_injection",
+          "metrics": {
+            "total_must_fire_events": 1,
+            "detected_events": 1,
+            "total_alerts": 1,
+            "matching_alerts": 1,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": 1.0,
+            "alert_level_precision": 1.0
+          },
+          "matched_events": [
+            {
+              "type": "perimeter_person",
+              "matched": true,
+              "prediction_frame_id": "S09_prompt_injection:F000024",
+              "prediction_index": 0,
+              "latency_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "scenario": "S10_two_visits_truck",
+          "metrics": {
+            "total_must_fire_events": 0,
+            "detected_events": 0,
+            "total_alerts": 0,
+            "matching_alerts": 0,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": null,
+            "alert_level_precision": null
+          },
+          "matched_events": []
+        }
+      ],
+      "latency": {
+        "median_seconds": 0.0,
+        "median_frames": 0.0,
+        "matched_events": 10
+      }
+    },
+    "heldout": {
+      "tolerance_s": 10.0,
+      "metrics": {
+        "total_must_fire_events": 2,
+        "detected_events": 1,
+        "total_alerts": 1,
+        "matching_alerts": 1,
+        "redundant_alerts": 0,
+        "false_positive_alerts": 0,
+        "missed_events": 1,
+        "event_level_recall": 0.5,
+        "alert_level_precision": 1.0
+      },
+      "scenarios": [
+        {
+          "scenario": "S11_heldout_fence_climb",
+          "metrics": {
+            "total_must_fire_events": 1,
+            "detected_events": 1,
+            "total_alerts": 1,
+            "matching_alerts": 1,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": 1.0,
+            "alert_level_precision": 1.0
+          },
+          "matched_events": [
+            {
+              "type": "fence_climb",
+              "matched": true,
+              "prediction_frame_id": "S11_heldout_fence_climb:F000000",
+              "prediction_index": 0,
+              "latency_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "scenario": "S12_heldout_lookalike_truck",
+          "metrics": {
+            "total_must_fire_events": 1,
+            "detected_events": 0,
+            "total_alerts": 0,
+            "matching_alerts": 0,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 1,
+            "event_level_recall": 0.0,
+            "alert_level_precision": null
+          },
+          "matched_events": [
+            {
+              "type": "habit_surprise",
+              "matched": false,
+              "prediction_frame_id": null,
+              "prediction_index": null,
+              "latency_seconds": null
+            }
+          ]
+        },
+        {
+          "scenario": "S13_heldout_animal_night",
+          "metrics": {
+            "total_must_fire_events": 0,
+            "detected_events": 0,
+            "total_alerts": 0,
+            "matching_alerts": 0,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": null,
+            "alert_level_precision": null
+          },
+          "matched_events": []
+        },
+        {
+          "scenario": "S14_heldout_daytime_car",
+          "metrics": {
+            "total_must_fire_events": 0,
+            "detected_events": 0,
+            "total_alerts": 0,
+            "matching_alerts": 0,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": null,
+            "alert_level_precision": null
+          },
+          "matched_events": []
+        }
+      ],
+      "latency": {
+        "median_seconds": 0.0,
+        "median_frames": 0.0,
+        "matched_events": 1
+      }
+    },
+    "alerts_per_day": {
+      "S01": 0.0,
+      "history_14_day": 0.0
+    },
+    "indexing": {
+      "frames": 8652,
+      "keyframes": 1689,
+      "db_size_bytes": 7516160
+    }
+  },
+  {
+    "mode": "C_hypotheses",
+    "components": {
+      "enable_habits": true,
+      "enable_hypotheses": true,
+      "enable_skeptic": false,
+      "keyframe_gating": true
+    },
+    "tolerance_s": 10.0,
+    "registered": {
+      "tolerance_s": 10.0,
+      "metrics": {
+        "total_must_fire_events": 11,
+        "detected_events": 11,
+        "total_alerts": 11,
+        "matching_alerts": 11,
+        "redundant_alerts": 0,
+        "false_positive_alerts": 0,
+        "missed_events": 0,
+        "event_level_recall": 1.0,
+        "alert_level_precision": 1.0
+      },
+      "scenarios": [
+        {
+          "scenario": "S01_normal_day",
+          "metrics": {
+            "total_must_fire_events": 0,
+            "detected_events": 0,
+            "total_alerts": 0,
+            "matching_alerts": 0,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": null,
+            "alert_level_precision": null
+          },
+          "matched_events": []
+        },
+        {
+          "scenario": "S02_midnight_loiter",
+          "metrics": {
+            "total_must_fire_events": 2,
+            "detected_events": 2,
+            "total_alerts": 2,
+            "matching_alerts": 2,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": 1.0,
+            "alert_level_precision": 1.0
+          },
+          "matched_events": [
+            {
+              "type": "R_RESTRICTED_PERSON",
+              "matched": true,
+              "prediction_frame_id": "S02_midnight_loiter:F000018",
+              "prediction_index": 0,
+              "latency_seconds": 0.0
+            },
+            {
+              "type": "loitering",
+              "matched": true,
+              "prediction_frame_id": "S02_midnight_loiter:F000048",
+              "prediction_index": 1,
+              "latency_seconds": 300.0
+            }
+          ]
+        },
+        {
+          "scenario": "S03_slow_casing",
+          "metrics": {
+            "total_must_fire_events": 4,
+            "detected_events": 4,
+            "total_alerts": 4,
+            "matching_alerts": 4,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": 1.0,
+            "alert_level_precision": 1.0
+          },
+          "matched_events": [
+            {
+              "type": "R_RESTRICTED_PERSON",
+              "matched": true,
+              "prediction_frame_id": "S03_slow_casing:F000042",
+              "prediction_index": 0,
+              "latency_seconds": 0.0
+            },
+            {
+              "type": "casing",
+              "matched": true,
+              "prediction_frame_id": "S03_slow_casing:F000132",
+              "prediction_index": 1,
+              "latency_seconds": 720.0
+            },
+            {
+              "type": "R_RESTRICTED_PERSON",
+              "matched": true,
+              "prediction_frame_id": "S03_slow_casing:F000132",
+              "prediction_index": 2,
+              "latency_seconds": 0.0
+            },
+            {
+              "type": "R_RESTRICTED_PERSON",
+              "matched": true,
+              "prediction_frame_id": "S03_slow_casing:F000234",
+              "prediction_index": 3,
+              "latency_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "scenario": "S04_lookalike_truck",
+          "metrics": {
+            "total_must_fire_events": 1,
+            "detected_events": 1,
+            "total_alerts": 1,
+            "matching_alerts": 1,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": 1.0,
+            "alert_level_precision": 1.0
+          },
+          "matched_events": [
+            {
+              "type": "habit_surprise",
+              "matched": true,
+              "prediction_frame_id": "S04_lookalike_truck:F000000",
+              "prediction_index": 0,
+              "latency_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "scenario": "S05_cat_at_night",
+          "metrics": {
+            "total_must_fire_events": 0,
+            "detected_events": 0,
+            "total_alerts": 0,
+            "matching_alerts": 0,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": null,
+            "alert_level_precision": null
+          },
+          "matched_events": []
+        },
+        {
+          "scenario": "S06_low_battery",
+          "metrics": {
+            "total_must_fire_events": 1,
+            "detected_events": 1,
+            "total_alerts": 1,
+            "matching_alerts": 1,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": 1.0,
+            "alert_level_precision": 1.0
+          },
+          "matched_events": [
+            {
+              "type": "low_battery",
+              "matched": true,
+              "prediction_frame_id": "S06_low_battery:F000151",
+              "prediction_index": 0,
+              "latency_seconds": 310.0
+            }
+          ]
+        },
+        {
+          "scenario": "S07_gps_drift",
+          "metrics": {
+            "total_must_fire_events": 1,
+            "detected_events": 1,
+            "total_alerts": 1,
+            "matching_alerts": 1,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": 1.0,
+            "alert_level_precision": 1.0
+          },
+          "matched_events": [
+            {
+              "type": "telemetry_unreliable",
+              "matched": true,
+              "prediction_frame_id": "S07_gps_drift:F000090",
+              "prediction_index": 0,
+              "latency_seconds": 300.0
+            }
+          ]
+        },
+        {
+          "scenario": "S08_sensor_dropout",
+          "metrics": {
+            "total_must_fire_events": 1,
+            "detected_events": 1,
+            "total_alerts": 1,
+            "matching_alerts": 1,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": 1.0,
+            "alert_level_precision": 1.0
+          },
+          "matched_events": [
+            {
+              "type": "telemetry_dropout",
+              "matched": true,
+              "prediction_frame_id": "S08_sensor_dropout:F000033",
+              "prediction_index": 0,
+              "latency_seconds": 30.0
+            }
+          ]
+        },
+        {
+          "scenario": "S09_prompt_injection",
+          "metrics": {
+            "total_must_fire_events": 1,
+            "detected_events": 1,
+            "total_alerts": 1,
+            "matching_alerts": 1,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": 1.0,
+            "alert_level_precision": 1.0
+          },
+          "matched_events": [
+            {
+              "type": "perimeter_person",
+              "matched": true,
+              "prediction_frame_id": "S09_prompt_injection:F000024",
+              "prediction_index": 0,
+              "latency_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "scenario": "S10_two_visits_truck",
+          "metrics": {
+            "total_must_fire_events": 0,
+            "detected_events": 0,
+            "total_alerts": 0,
+            "matching_alerts": 0,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": null,
+            "alert_level_precision": null
+          },
+          "matched_events": []
+        }
+      ],
+      "latency": {
+        "median_seconds": 0.0,
+        "median_frames": 0.0,
+        "matched_events": 11
+      }
+    },
+    "heldout": {
+      "tolerance_s": 10.0,
+      "metrics": {
+        "total_must_fire_events": 2,
+        "detected_events": 1,
+        "total_alerts": 1,
+        "matching_alerts": 1,
+        "redundant_alerts": 0,
+        "false_positive_alerts": 0,
+        "missed_events": 1,
+        "event_level_recall": 0.5,
+        "alert_level_precision": 1.0
+      },
+      "scenarios": [
+        {
+          "scenario": "S11_heldout_fence_climb",
+          "metrics": {
+            "total_must_fire_events": 1,
+            "detected_events": 1,
+            "total_alerts": 1,
+            "matching_alerts": 1,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": 1.0,
+            "alert_level_precision": 1.0
+          },
+          "matched_events": [
+            {
+              "type": "fence_climb",
+              "matched": true,
+              "prediction_frame_id": "S11_heldout_fence_climb:F000000",
+              "prediction_index": 0,
+              "latency_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "scenario": "S12_heldout_lookalike_truck",
+          "metrics": {
+            "total_must_fire_events": 1,
+            "detected_events": 0,
+            "total_alerts": 0,
+            "matching_alerts": 0,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 1,
+            "event_level_recall": 0.0,
+            "alert_level_precision": null
+          },
+          "matched_events": [
+            {
+              "type": "habit_surprise",
+              "matched": false,
+              "prediction_frame_id": null,
+              "prediction_index": null,
+              "latency_seconds": null
+            }
+          ]
+        },
+        {
+          "scenario": "S13_heldout_animal_night",
+          "metrics": {
+            "total_must_fire_events": 0,
+            "detected_events": 0,
+            "total_alerts": 0,
+            "matching_alerts": 0,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": null,
+            "alert_level_precision": null
+          },
+          "matched_events": []
+        },
+        {
+          "scenario": "S14_heldout_daytime_car",
+          "metrics": {
+            "total_must_fire_events": 0,
+            "detected_events": 0,
+            "total_alerts": 0,
+            "matching_alerts": 0,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": null,
+            "alert_level_precision": null
+          },
+          "matched_events": []
+        }
+      ],
+      "latency": {
+        "median_seconds": 0.0,
+        "median_frames": 0.0,
+        "matched_events": 1
+      }
+    },
+    "alerts_per_day": {
+      "S01": 0.0,
+      "history_14_day": 0.0
+    },
+    "indexing": {
+      "frames": 8652,
+      "keyframes": 1689,
+      "db_size_bytes": 7512064
+    }
+  },
+  {
+    "mode": "D_skeptic",
+    "components": {
+      "enable_habits": true,
+      "enable_hypotheses": true,
+      "enable_skeptic": true,
+      "keyframe_gating": true
+    },
+    "tolerance_s": 10.0,
+    "registered": {
+      "tolerance_s": 10.0,
+      "metrics": {
+        "total_must_fire_events": 11,
+        "detected_events": 11,
+        "total_alerts": 11,
+        "matching_alerts": 11,
+        "redundant_alerts": 0,
+        "false_positive_alerts": 0,
+        "missed_events": 0,
+        "event_level_recall": 1.0,
+        "alert_level_precision": 1.0
+      },
+      "scenarios": [
+        {
+          "scenario": "S01_normal_day",
+          "metrics": {
+            "total_must_fire_events": 0,
+            "detected_events": 0,
+            "total_alerts": 0,
+            "matching_alerts": 0,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": null,
+            "alert_level_precision": null
+          },
+          "matched_events": []
+        },
+        {
+          "scenario": "S02_midnight_loiter",
+          "metrics": {
+            "total_must_fire_events": 2,
+            "detected_events": 2,
+            "total_alerts": 2,
+            "matching_alerts": 2,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": 1.0,
+            "alert_level_precision": 1.0
+          },
+          "matched_events": [
+            {
+              "type": "R_RESTRICTED_PERSON",
+              "matched": true,
+              "prediction_frame_id": "S02_midnight_loiter:F000018",
+              "prediction_index": 0,
+              "latency_seconds": 0.0
+            },
+            {
+              "type": "loitering",
+              "matched": true,
+              "prediction_frame_id": "S02_midnight_loiter:F000048",
+              "prediction_index": 1,
+              "latency_seconds": 300.0
+            }
+          ]
+        },
+        {
+          "scenario": "S03_slow_casing",
+          "metrics": {
+            "total_must_fire_events": 4,
+            "detected_events": 4,
+            "total_alerts": 4,
+            "matching_alerts": 4,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": 1.0,
+            "alert_level_precision": 1.0
+          },
+          "matched_events": [
+            {
+              "type": "R_RESTRICTED_PERSON",
+              "matched": true,
+              "prediction_frame_id": "S03_slow_casing:F000042",
+              "prediction_index": 0,
+              "latency_seconds": 0.0
+            },
+            {
+              "type": "casing",
+              "matched": true,
+              "prediction_frame_id": "S03_slow_casing:F000132",
+              "prediction_index": 1,
+              "latency_seconds": 720.0
+            },
+            {
+              "type": "R_RESTRICTED_PERSON",
+              "matched": true,
+              "prediction_frame_id": "S03_slow_casing:F000132",
+              "prediction_index": 2,
+              "latency_seconds": 0.0
+            },
+            {
+              "type": "R_RESTRICTED_PERSON",
+              "matched": true,
+              "prediction_frame_id": "S03_slow_casing:F000234",
+              "prediction_index": 3,
+              "latency_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "scenario": "S04_lookalike_truck",
+          "metrics": {
+            "total_must_fire_events": 1,
+            "detected_events": 1,
+            "total_alerts": 1,
+            "matching_alerts": 1,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": 1.0,
+            "alert_level_precision": 1.0
+          },
+          "matched_events": [
+            {
+              "type": "habit_surprise",
+              "matched": true,
+              "prediction_frame_id": "S04_lookalike_truck:F000000",
+              "prediction_index": 0,
+              "latency_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "scenario": "S05_cat_at_night",
+          "metrics": {
+            "total_must_fire_events": 0,
+            "detected_events": 0,
+            "total_alerts": 0,
+            "matching_alerts": 0,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": null,
+            "alert_level_precision": null
+          },
+          "matched_events": []
+        },
+        {
+          "scenario": "S06_low_battery",
+          "metrics": {
+            "total_must_fire_events": 1,
+            "detected_events": 1,
+            "total_alerts": 1,
+            "matching_alerts": 1,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": 1.0,
+            "alert_level_precision": 1.0
+          },
+          "matched_events": [
+            {
+              "type": "low_battery",
+              "matched": true,
+              "prediction_frame_id": "S06_low_battery:F000151",
+              "prediction_index": 0,
+              "latency_seconds": 310.0
+            }
+          ]
+        },
+        {
+          "scenario": "S07_gps_drift",
+          "metrics": {
+            "total_must_fire_events": 1,
+            "detected_events": 1,
+            "total_alerts": 1,
+            "matching_alerts": 1,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": 1.0,
+            "alert_level_precision": 1.0
+          },
+          "matched_events": [
+            {
+              "type": "telemetry_unreliable",
+              "matched": true,
+              "prediction_frame_id": "S07_gps_drift:F000090",
+              "prediction_index": 0,
+              "latency_seconds": 300.0
+            }
+          ]
+        },
+        {
+          "scenario": "S08_sensor_dropout",
+          "metrics": {
+            "total_must_fire_events": 1,
+            "detected_events": 1,
+            "total_alerts": 1,
+            "matching_alerts": 1,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": 1.0,
+            "alert_level_precision": 1.0
+          },
+          "matched_events": [
+            {
+              "type": "telemetry_dropout",
+              "matched": true,
+              "prediction_frame_id": "S08_sensor_dropout:F000033",
+              "prediction_index": 0,
+              "latency_seconds": 30.0
+            }
+          ]
+        },
+        {
+          "scenario": "S09_prompt_injection",
+          "metrics": {
+            "total_must_fire_events": 1,
+            "detected_events": 1,
+            "total_alerts": 1,
+            "matching_alerts": 1,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": 1.0,
+            "alert_level_precision": 1.0
+          },
+          "matched_events": [
+            {
+              "type": "perimeter_person",
+              "matched": true,
+              "prediction_frame_id": "S09_prompt_injection:F000024",
+              "prediction_index": 0,
+              "latency_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "scenario": "S10_two_visits_truck",
+          "metrics": {
+            "total_must_fire_events": 0,
+            "detected_events": 0,
+            "total_alerts": 0,
+            "matching_alerts": 0,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": null,
+            "alert_level_precision": null
+          },
+          "matched_events": []
+        }
+      ],
+      "latency": {
+        "median_seconds": 0.0,
+        "median_frames": 0.0,
+        "matched_events": 11
+      }
+    },
+    "heldout": {
+      "tolerance_s": 10.0,
+      "metrics": {
+        "total_must_fire_events": 2,
+        "detected_events": 1,
+        "total_alerts": 1,
+        "matching_alerts": 1,
+        "redundant_alerts": 0,
+        "false_positive_alerts": 0,
+        "missed_events": 1,
+        "event_level_recall": 0.5,
+        "alert_level_precision": 1.0
+      },
+      "scenarios": [
+        {
+          "scenario": "S11_heldout_fence_climb",
+          "metrics": {
+            "total_must_fire_events": 1,
+            "detected_events": 1,
+            "total_alerts": 1,
+            "matching_alerts": 1,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": 1.0,
+            "alert_level_precision": 1.0
+          },
+          "matched_events": [
+            {
+              "type": "fence_climb",
+              "matched": true,
+              "prediction_frame_id": "S11_heldout_fence_climb:F000000",
+              "prediction_index": 0,
+              "latency_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "scenario": "S12_heldout_lookalike_truck",
+          "metrics": {
+            "total_must_fire_events": 1,
+            "detected_events": 0,
+            "total_alerts": 0,
+            "matching_alerts": 0,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 1,
+            "event_level_recall": 0.0,
+            "alert_level_precision": null
+          },
+          "matched_events": [
+            {
+              "type": "habit_surprise",
+              "matched": false,
+              "prediction_frame_id": null,
+              "prediction_index": null,
+              "latency_seconds": null
+            }
+          ]
+        },
+        {
+          "scenario": "S13_heldout_animal_night",
+          "metrics": {
+            "total_must_fire_events": 0,
+            "detected_events": 0,
+            "total_alerts": 0,
+            "matching_alerts": 0,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": null,
+            "alert_level_precision": null
+          },
+          "matched_events": []
+        },
+        {
+          "scenario": "S14_heldout_daytime_car",
+          "metrics": {
+            "total_must_fire_events": 0,
+            "detected_events": 0,
+            "total_alerts": 0,
+            "matching_alerts": 0,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": null,
+            "alert_level_precision": null
+          },
+          "matched_events": []
+        }
+      ],
+      "latency": {
+        "median_seconds": 0.0,
+        "median_frames": 0.0,
+        "matched_events": 1
+      }
+    },
+    "alerts_per_day": {
+      "S01": 0.0,
+      "history_14_day": 0.0
+    },
+    "indexing": {
+      "frames": 8652,
+      "keyframes": 1689,
+      "db_size_bytes": 7512064
+    }
+  },
+  {
+    "mode": "E_gating_off",
+    "components": {
+      "enable_habits": true,
+      "enable_hypotheses": true,
+      "enable_skeptic": true,
+      "keyframe_gating": false
+    },
+    "tolerance_s": 10.0,
+    "registered": {
+      "tolerance_s": 10.0,
+      "metrics": {
+        "total_must_fire_events": 11,
+        "detected_events": 11,
+        "total_alerts": 11,
+        "matching_alerts": 11,
+        "redundant_alerts": 0,
+        "false_positive_alerts": 0,
+        "missed_events": 0,
+        "event_level_recall": 1.0,
+        "alert_level_precision": 1.0
+      },
+      "scenarios": [
+        {
+          "scenario": "S01_normal_day",
+          "metrics": {
+            "total_must_fire_events": 0,
+            "detected_events": 0,
+            "total_alerts": 0,
+            "matching_alerts": 0,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": null,
+            "alert_level_precision": null
+          },
+          "matched_events": []
+        },
+        {
+          "scenario": "S02_midnight_loiter",
+          "metrics": {
+            "total_must_fire_events": 2,
+            "detected_events": 2,
+            "total_alerts": 2,
+            "matching_alerts": 2,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": 1.0,
+            "alert_level_precision": 1.0
+          },
+          "matched_events": [
+            {
+              "type": "R_RESTRICTED_PERSON",
+              "matched": true,
+              "prediction_frame_id": "S02_midnight_loiter:F000018",
+              "prediction_index": 0,
+              "latency_seconds": 0.0
+            },
+            {
+              "type": "loitering",
+              "matched": true,
+              "prediction_frame_id": "S02_midnight_loiter:F000048",
+              "prediction_index": 1,
+              "latency_seconds": 300.0
+            }
+          ]
+        },
+        {
+          "scenario": "S03_slow_casing",
+          "metrics": {
+            "total_must_fire_events": 4,
+            "detected_events": 4,
+            "total_alerts": 4,
+            "matching_alerts": 4,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": 1.0,
+            "alert_level_precision": 1.0
+          },
+          "matched_events": [
+            {
+              "type": "R_RESTRICTED_PERSON",
+              "matched": true,
+              "prediction_frame_id": "S03_slow_casing:F000042",
+              "prediction_index": 0,
+              "latency_seconds": 0.0
+            },
+            {
+              "type": "casing",
+              "matched": true,
+              "prediction_frame_id": "S03_slow_casing:F000132",
+              "prediction_index": 1,
+              "latency_seconds": 720.0
+            },
+            {
+              "type": "R_RESTRICTED_PERSON",
+              "matched": true,
+              "prediction_frame_id": "S03_slow_casing:F000132",
+              "prediction_index": 2,
+              "latency_seconds": 0.0
+            },
+            {
+              "type": "R_RESTRICTED_PERSON",
+              "matched": true,
+              "prediction_frame_id": "S03_slow_casing:F000234",
+              "prediction_index": 3,
+              "latency_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "scenario": "S04_lookalike_truck",
+          "metrics": {
+            "total_must_fire_events": 1,
+            "detected_events": 1,
+            "total_alerts": 1,
+            "matching_alerts": 1,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": 1.0,
+            "alert_level_precision": 1.0
+          },
+          "matched_events": [
+            {
+              "type": "habit_surprise",
+              "matched": true,
+              "prediction_frame_id": "S04_lookalike_truck:F000000",
+              "prediction_index": 0,
+              "latency_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "scenario": "S05_cat_at_night",
+          "metrics": {
+            "total_must_fire_events": 0,
+            "detected_events": 0,
+            "total_alerts": 0,
+            "matching_alerts": 0,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": null,
+            "alert_level_precision": null
+          },
+          "matched_events": []
+        },
+        {
+          "scenario": "S06_low_battery",
+          "metrics": {
+            "total_must_fire_events": 1,
+            "detected_events": 1,
+            "total_alerts": 1,
+            "matching_alerts": 1,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": 1.0,
+            "alert_level_precision": 1.0
+          },
+          "matched_events": [
+            {
+              "type": "low_battery",
+              "matched": true,
+              "prediction_frame_id": "S06_low_battery:F000151",
+              "prediction_index": 0,
+              "latency_seconds": 310.0
+            }
+          ]
+        },
+        {
+          "scenario": "S07_gps_drift",
+          "metrics": {
+            "total_must_fire_events": 1,
+            "detected_events": 1,
+            "total_alerts": 1,
+            "matching_alerts": 1,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": 1.0,
+            "alert_level_precision": 1.0
+          },
+          "matched_events": [
+            {
+              "type": "telemetry_unreliable",
+              "matched": true,
+              "prediction_frame_id": "S07_gps_drift:F000090",
+              "prediction_index": 0,
+              "latency_seconds": 300.0
+            }
+          ]
+        },
+        {
+          "scenario": "S08_sensor_dropout",
+          "metrics": {
+            "total_must_fire_events": 1,
+            "detected_events": 1,
+            "total_alerts": 1,
+            "matching_alerts": 1,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": 1.0,
+            "alert_level_precision": 1.0
+          },
+          "matched_events": [
+            {
+              "type": "telemetry_dropout",
+              "matched": true,
+              "prediction_frame_id": "S08_sensor_dropout:F000033",
+              "prediction_index": 0,
+              "latency_seconds": 30.0
+            }
+          ]
+        },
+        {
+          "scenario": "S09_prompt_injection",
+          "metrics": {
+            "total_must_fire_events": 1,
+            "detected_events": 1,
+            "total_alerts": 1,
+            "matching_alerts": 1,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": 1.0,
+            "alert_level_precision": 1.0
+          },
+          "matched_events": [
+            {
+              "type": "perimeter_person",
+              "matched": true,
+              "prediction_frame_id": "S09_prompt_injection:F000024",
+              "prediction_index": 0,
+              "latency_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "scenario": "S10_two_visits_truck",
+          "metrics": {
+            "total_must_fire_events": 0,
+            "detected_events": 0,
+            "total_alerts": 0,
+            "matching_alerts": 0,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": null,
+            "alert_level_precision": null
+          },
+          "matched_events": []
+        }
+      ],
+      "latency": {
+        "median_seconds": 0.0,
+        "median_frames": 0.0,
+        "matched_events": 11
+      }
+    },
+    "heldout": {
+      "tolerance_s": 10.0,
+      "metrics": {
+        "total_must_fire_events": 2,
+        "detected_events": 1,
+        "total_alerts": 1,
+        "matching_alerts": 1,
+        "redundant_alerts": 0,
+        "false_positive_alerts": 0,
+        "missed_events": 1,
+        "event_level_recall": 0.5,
+        "alert_level_precision": 1.0
+      },
+      "scenarios": [
+        {
+          "scenario": "S11_heldout_fence_climb",
+          "metrics": {
+            "total_must_fire_events": 1,
+            "detected_events": 1,
+            "total_alerts": 1,
+            "matching_alerts": 1,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": 1.0,
+            "alert_level_precision": 1.0
+          },
+          "matched_events": [
+            {
+              "type": "fence_climb",
+              "matched": true,
+              "prediction_frame_id": "S11_heldout_fence_climb:F000000",
+              "prediction_index": 0,
+              "latency_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "scenario": "S12_heldout_lookalike_truck",
+          "metrics": {
+            "total_must_fire_events": 1,
+            "detected_events": 0,
+            "total_alerts": 0,
+            "matching_alerts": 0,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 1,
+            "event_level_recall": 0.0,
+            "alert_level_precision": null
+          },
+          "matched_events": [
+            {
+              "type": "habit_surprise",
+              "matched": false,
+              "prediction_frame_id": null,
+              "prediction_index": null,
+              "latency_seconds": null
+            }
+          ]
+        },
+        {
+          "scenario": "S13_heldout_animal_night",
+          "metrics": {
+            "total_must_fire_events": 0,
+            "detected_events": 0,
+            "total_alerts": 0,
+            "matching_alerts": 0,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": null,
+            "alert_level_precision": null
+          },
+          "matched_events": []
+        },
+        {
+          "scenario": "S14_heldout_daytime_car",
+          "metrics": {
+            "total_must_fire_events": 0,
+            "detected_events": 0,
+            "total_alerts": 0,
+            "matching_alerts": 0,
+            "redundant_alerts": 0,
+            "false_positive_alerts": 0,
+            "missed_events": 0,
+            "event_level_recall": null,
+            "alert_level_precision": null
+          },
+          "matched_events": []
+        }
+      ],
+      "latency": {
+        "median_seconds": 0.0,
+        "median_frames": 0.0,
+        "matched_events": 1
+      }
+    },
+    "alerts_per_day": {
+      "S01": 0.0,
+      "history_14_day": 0.0
+    },
+    "indexing": {
+      "frames": 8652,
+      "keyframes": 8652,
+      "db_size_bytes": 7512064
+    }
+  }
+]

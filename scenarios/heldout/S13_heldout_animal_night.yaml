@@ -1,0 +1,16 @@
+id: S13_heldout_animal_night
+description: A dog crosses the backyard at night and should not produce a person alert.
+start: "2026-04-06T23:15:00"
+duration_min: 4
+seed: 113
+actors:
+  - id: heldout_dog_13
+    class: animal
+    attributes: {color: brown}
+    path:
+      - {t: "23:16", zone: backyard, action: walking, dwell_s: 30}
+noise: {light: night, vlm_miss_rate: 0.10, vlm_attribute_error_rate: 0.08, gps_drift_m: 0.5}
+ground_truth:
+  alerts: []
+  not_alerts:
+    - {type: person_loitering, zone: backyard}

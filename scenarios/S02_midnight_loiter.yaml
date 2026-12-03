@@ -1,0 +1,17 @@
+id: S02_midnight_loiter
+description: Person stands at the main gate overnight for five minutes.
+start: "2026-03-03T23:58:00"
+duration_min: 12
+seed: 2
+actors:
+  - id: P_loiter_1
+    class: person
+    attributes: {clothing: dark hoodie, carrying: none}
+    path:
+      - {t: "00:01", zone: main_gate, action: standing, dwell_s: 300}
+noise: {light: night, vlm_miss_rate: 0.10, vlm_attribute_error_rate: 0.08, gps_drift_m: 0.8}
+ground_truth:
+  alerts:
+    - {type: R_RESTRICTED_PERSON, severity: MEDIUM, window: ["00:01", "00:01"], zone: main_gate, must_fire: true}
+    - {type: loitering, severity: HIGH, window: ["00:01", "00:08"], zone: main_gate, must_fire: true}
+  not_alerts: []

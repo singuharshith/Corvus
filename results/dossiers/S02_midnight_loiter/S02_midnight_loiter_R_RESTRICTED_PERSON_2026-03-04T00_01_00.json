@@ -1,0 +1,8 @@
+{
+  "alert_type": "R_RESTRICTED_PERSON",
+  "zone": "main_gate",
+  "evidence_frame_ids": [
+    "S02_midnight_loiter:F000018"
+  ],
+  "justification": "Person first observed in the restricted main-gate zone"
+}

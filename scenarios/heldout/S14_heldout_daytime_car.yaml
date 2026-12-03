@@ -1,0 +1,16 @@
+id: S14_heldout_daytime_car
+description: A red car is briefly visible in the front yard during daytime.
+start: "2026-04-07T14:15:00"
+duration_min: 4
+seed: 114
+actors:
+  - id: heldout_car_14
+    class: car
+    attributes: {color: red, make: unknown}
+    path:
+      - {t: "14:15", zone: front_yard, action: passing, dwell_s: 20}
+noise: {light: daylight, vlm_miss_rate: 0.10, vlm_attribute_error_rate: 0.08, gps_drift_m: 0.5}
+ground_truth:
+  alerts: []
+  not_alerts:
+    - {type: perimeter_person, zone: front_yard}

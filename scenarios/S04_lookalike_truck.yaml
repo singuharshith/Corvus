@@ -1,0 +1,16 @@
+id: S04_lookalike_truck
+description: A known blue Ford F150 appears in the garage at an unusual hour.
+start: "2026-03-09T03:10:00"
+duration_min: 30
+seed: 4
+actors:
+  - id: P_blue_f150
+    class: truck
+    attributes: {color: blue, make: Ford, model: F150}
+    path:
+      - {t: "03:10", zone: garage, action: parked, dwell_s: 1200}
+noise: {light: night, vlm_miss_rate: 0.08, vlm_attribute_error_rate: 0.08, gps_drift_m: 0.7}
+ground_truth:
+  alerts:
+    - {type: habit_surprise, severity: MEDIUM, window: ["03:10", "03:15"], zone: garage, must_fire: true}
+  not_alerts: []

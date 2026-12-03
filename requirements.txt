@@ -1,0 +1,17 @@
+annotated-types==0.7.0
+black==24.10.0
+pydantic==2.12.5
+pytest==8.3.4
+PyYAML==6.0.3
+ruff==0.8.4
+Pillow==11.0.0
+opencv-python==4.13.0.92
+python-dotenv==1.2.1
+torch==2.5.1
+torchvision==0.20.1
+supervision==0.27.0.post1
+ultralytics==8.4.21
+open_clip_torch==2.32.0
+langgraph==1.0.5
+langgraph-prebuilt==1.0.5
+langchain-groq==1.2.1

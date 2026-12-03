@@ -1,0 +1,14 @@
+id: S06_low_battery
+description: Drone battery drops below the return-to-home threshold mid-sortie.
+start: "2026-03-11T06:00:00"
+duration_min: 30
+seed: 6
+actors: []
+telemetry:
+  battery_timeline_pct: [71, 48, 27, 23, 18]
+  battery_timeline_interval_s: 600
+noise: {light: day, vlm_miss_rate: 0.02, vlm_attribute_error_rate: 0.02, gps_drift_m: 0.4}
+ground_truth:
+  alerts:
+    - {type: low_battery, severity: HIGH, window: ["06:20", "06:25"], zone: dock, must_fire: true}
+  not_alerts: []

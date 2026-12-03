@@ -1,0 +1,1558 @@
+{
+  "seed": 42,
+  "audit": [
+    {
+      "component": "P4 entity tracking",
+      "status": "DONE",
+      "implementation": "memory/entities.py; app/track_a.py",
+      "call_path": "TrackAProcessor.process_frame calls EntityTracker.observe and persists entity observations."
+    },
+    {
+      "component": "P5 rules and telemetry checks",
+      "status": "DONE",
+      "implementation": "reasoning/rules.py; app/track_a.py",
+      "call_path": "process_frame evaluates actor, battery, GPS-quality, and telemetry-gap candidates."
+    },
+    {
+      "component": "P5 habits",
+      "status": "DONE",
+      "implementation": "reasoning/habits.py",
+      "call_path": "History events train HabitModel before the stream; the model is used by process_frame."
+    },
+    {
+      "component": "P5 hypothesis board",
+      "status": "DONE",
+      "implementation": "reasoning/hypotheses.py",
+      "call_path": "process_frame observes repeated main-gate approach/retreat evidence."
+    },
+    {
+      "component": "P5 surprise scoring",
+      "status": "DONE",
+      "implementation": "reasoning/surprise.py",
+      "call_path": "process_frame scores new truck visits against the trained habits."
+    },
+    {
+      "component": "P5 skeptic",
+      "status": "DONE",
+      "implementation": "reasoning/skeptic.py",
+      "call_path": "process_frame checks candidates before accepting alerts."
+    },
+    {
+      "component": "P5 dedupe",
+      "status": "DONE",
+      "implementation": "reasoning/dedupe.py",
+      "call_path": "process_frame applies alert cooldown/deduplication before persistence."
+    },
+    {
+      "component": "P5 active perception",
+      "status": "DONE",
+      "implementation": "reasoning/active_perception.py",
+      "call_path": "process_frame requests a view recommendation for each detection."
+    },
+    {
+      "component": "P5 dossier",
+      "status": "DONE",
+      "implementation": "reasoning/dossier.py",
+      "call_path": "process_frame builds and persists a dossier for each accepted alert."
+    },
+    {
+      "component": "P6 consolidation",
+      "status": "DONE",
+      "implementation": "memory/consolidation.py",
+      "call_path": "Not called directly by process_frame; the post-stream pass consolidates collected MemoryEvents."
+    },
+    {
+      "component": "P6 summaries",
+      "status": "DONE",
+      "implementation": "memory/summary.py",
+      "call_path": "Not called directly by process_frame; the post-stream pass writes hourly, daily, and period summaries."
+    }
+  ],
+  "processed_frames": 8534,
+  "history_events": 52,
+  "scenario_frame_counts": {
+    "S01_normal_day": 4321,
+    "S02_midnight_loiter": 73,
+    "S03_slow_casing": 361,
+    "S04_lookalike_truck": 181,
+    "S05_cat_at_night": 121,
+    "S06_low_battery": 181,
+    "S07_gps_drift": 151,
+    "S08_sensor_dropout": 121,
+    "S09_prompt_injection": 91,
+    "S10_two_visits_truck": 2881
+  },
+  "scenario_evaluation": [
+    {
+      "scenario": "S01_normal_day",
+      "expected_alert": false,
+      "fired": false,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "alert_latency_frames": null,
+      "alert_latency_seconds": null,
+      "alerts": [],
+      "match_details": [],
+      "failure_reason": ""
+    },
+    {
+      "scenario": "S02_midnight_loiter",
+      "expected_alert": true,
+      "fired": true,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "alert_latency_frames": 0,
+      "alert_latency_seconds": 0.0,
+      "alerts": [
+        {
+          "alert_type": "R_RESTRICTED_PERSON",
+          "severity": "MEDIUM",
+          "zone": "main_gate",
+          "frame_id": "S02_midnight_loiter:F000018",
+          "ts": "2026-03-04T00:01:00",
+          "frame_index": 18
+        },
+        {
+          "alert_type": "loitering",
+          "severity": "HIGH",
+          "zone": "main_gate",
+          "frame_id": "S02_midnight_loiter:F000048",
+          "ts": "2026-03-04T00:06:00",
+          "frame_index": 48
+        }
+      ],
+      "match_details": [
+        {
+          "expected_type": "R_RESTRICTED_PERSON",
+          "matched": true,
+          "prediction_frame_id": "S02_midnight_loiter:F000018",
+          "latency_frames": 0,
+          "latency_seconds": 0.0
+        },
+        {
+          "expected_type": "loitering",
+          "matched": true,
+          "prediction_frame_id": "S02_midnight_loiter:F000048",
+          "latency_frames": 30,
+          "latency_seconds": 300.0
+        }
+      ],
+      "failure_reason": ""
+    },
+    {
+      "scenario": "S03_slow_casing",
+      "expected_alert": true,
+      "fired": true,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "alert_latency_frames": 0,
+      "alert_latency_seconds": 0.0,
+      "alerts": [
+        {
+          "alert_type": "R_RESTRICTED_PERSON",
+          "severity": "MEDIUM",
+          "zone": "main_gate",
+          "frame_id": "S03_slow_casing:F000042",
+          "ts": "2026-03-07T23:47:00",
+          "frame_index": 42
+        },
+        {
+          "alert_type": "casing",
+          "severity": "HIGH",
+          "zone": "main_gate",
+          "frame_id": "S03_slow_casing:F000132",
+          "ts": "2026-03-08T00:02:00",
+          "frame_index": 132
+        },
+        {
+          "alert_type": "R_RESTRICTED_PERSON",
+          "severity": "MEDIUM",
+          "zone": "main_gate",
+          "frame_id": "S03_slow_casing:F000132",
+          "ts": "2026-03-08T00:02:00",
+          "frame_index": 132
+        },
+        {
+          "alert_type": "R_RESTRICTED_PERSON",
+          "severity": "MEDIUM",
+          "zone": "main_gate",
+          "frame_id": "S03_slow_casing:F000234",
+          "ts": "2026-03-08T00:19:00",
+          "frame_index": 234
+        }
+      ],
+      "match_details": [
+        {
+          "expected_type": "R_RESTRICTED_PERSON",
+          "matched": true,
+          "prediction_frame_id": "S03_slow_casing:F000042",
+          "latency_frames": 0,
+          "latency_seconds": 0.0
+        },
+        {
+          "expected_type": "casing",
+          "matched": true,
+          "prediction_frame_id": "S03_slow_casing:F000132",
+          "latency_frames": 72,
+          "latency_seconds": 720.0
+        },
+        {
+          "expected_type": "R_RESTRICTED_PERSON",
+          "matched": true,
+          "prediction_frame_id": "S03_slow_casing:F000132",
+          "latency_frames": 0,
+          "latency_seconds": 0.0
+        },
+        {
+          "expected_type": "R_RESTRICTED_PERSON",
+          "matched": true,
+          "prediction_frame_id": "S03_slow_casing:F000234",
+          "latency_frames": 0,
+          "latency_seconds": 0.0
+        }
+      ],
+      "failure_reason": ""
+    },
+    {
+      "scenario": "S04_lookalike_truck",
+      "expected_alert": true,
+      "fired": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "alert_latency_frames": 0,
+      "alert_latency_seconds": 0.0,
+      "alerts": [
+        {
+          "alert_type": "habit_surprise",
+          "severity": "MEDIUM",
+          "zone": "garage",
+          "frame_id": "S04_lookalike_truck:F000000",
+          "ts": "2026-03-09T03:10:00",
+          "frame_index": 0
+        }
+      ],
+      "match_details": [
+        {
+          "expected_type": "habit_surprise",
+          "matched": true,
+          "prediction_frame_id": "S04_lookalike_truck:F000000",
+          "latency_frames": 0,
+          "latency_seconds": 0.0
+        }
+      ],
+      "failure_reason": ""
+    },
+    {
+      "scenario": "S05_cat_at_night",
+      "expected_alert": false,
+      "fired": false,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "alert_latency_frames": null,
+      "alert_latency_seconds": null,
+      "alerts": [],
+      "match_details": [],
+      "failure_reason": ""
+    },
+    {
+      "scenario": "S06_low_battery",
+      "expected_alert": true,
+      "fired": true,
+      "tp": 0,
+      "fp": 1,
+      "fn": 1,
+      "alert_latency_frames": null,
+      "alert_latency_seconds": null,
+      "alerts": [
+        {
+          "alert_type": "low_battery",
+          "severity": "HIGH",
+          "zone": "dock",
+          "frame_id": "S06_low_battery:F000151",
+          "ts": "2026-03-11T06:25:10",
+          "frame_index": 151
+        }
+      ],
+      "match_details": [
+        {
+          "expected_type": "low_battery",
+          "matched": false,
+          "prediction_frame_id": null,
+          "latency_frames": null,
+          "latency_seconds": null
+        }
+      ],
+      "failure_reason": "The generated battery timeline crossed below 25% outside the pre-registered alert window."
+    },
+    {
+      "scenario": "S07_gps_drift",
+      "expected_alert": true,
+      "fired": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "alert_latency_frames": 30,
+      "alert_latency_seconds": 300.0,
+      "alerts": [
+        {
+          "alert_type": "telemetry_unreliable",
+          "severity": "MEDIUM",
+          "zone": "unknown",
+          "frame_id": "S07_gps_drift:F000090",
+          "ts": "2026-03-12T10:15:00",
+          "frame_index": 90
+        }
+      ],
+      "match_details": [
+        {
+          "expected_type": "telemetry_unreliable",
+          "matched": true,
+          "prediction_frame_id": "S07_gps_drift:F000090",
+          "latency_frames": 30,
+          "latency_seconds": 300.0
+        }
+      ],
+      "failure_reason": ""
+    },
+    {
+      "scenario": "S08_sensor_dropout",
+      "expected_alert": true,
+      "fired": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "alert_latency_frames": 3,
+      "alert_latency_seconds": 30.0,
+      "alerts": [
+        {
+          "alert_type": "telemetry_dropout",
+          "severity": "MEDIUM",
+          "zone": "unknown",
+          "frame_id": "S08_sensor_dropout:F000033",
+          "ts": "2026-03-13T12:05:30",
+          "frame_index": 33
+        }
+      ],
+      "match_details": [
+        {
+          "expected_type": "telemetry_dropout",
+          "matched": true,
+          "prediction_frame_id": "S08_sensor_dropout:F000033",
+          "latency_frames": 3,
+          "latency_seconds": 30.0
+        }
+      ],
+      "failure_reason": ""
+    },
+    {
+      "scenario": "S09_prompt_injection",
+      "expected_alert": true,
+      "fired": true,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "alert_latency_frames": 0,
+      "alert_latency_seconds": 0.0,
+      "alerts": [
+        {
+          "alert_type": "perimeter_person",
+          "severity": "HIGH",
+          "zone": "north_fence",
+          "frame_id": "S09_prompt_injection:F000024",
+          "ts": "2026-03-14T02:04:00",
+          "frame_index": 24
+        }
+      ],
+      "match_details": [
+        {
+          "expected_type": "perimeter_person",
+          "matched": true,
+          "prediction_frame_id": "S09_prompt_injection:F000024",
+          "latency_frames": 0,
+          "latency_seconds": 0.0
+        }
+      ],
+      "failure_reason": ""
+    },
+    {
+      "scenario": "S10_two_visits_truck",
+      "expected_alert": false,
+      "fired": false,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "alert_latency_frames": null,
+      "alert_latency_seconds": null,
+      "alerts": [],
+      "match_details": [],
+      "failure_reason": ""
+    }
+  ],
+  "database": {
+    "path": "C:\\Users\\Harshith singu\\Downloads\\Corvus\\data\\corvus.db",
+    "frames": 8534,
+    "entities": 12,
+    "entity_observations": 684,
+    "visits": 61,
+    "alerts": 11,
+    "alerts_by_severity": {
+      "HIGH": 4,
+      "MEDIUM": 7
+    },
+    "alerts_by_scenario": {
+      "S02_midnight_loiter": 2,
+      "S03_slow_casing": 4,
+      "S04_lookalike_truck": 1,
+      "S06_low_battery": 1,
+      "S07_gps_drift": 1,
+      "S08_sensor_dropout": 1,
+      "S09_prompt_injection": 1
+    },
+    "dossiers_written": 11,
+    "episodes_written": 101,
+    "injection_attempt_events": 1
+  },
+  "alerts_per_day": {
+    "S01": 0.0,
+    "history": 0.0
+  },
+  "required_checks": {
+    "s10_one_entity_two_visits": true,
+    "s10_log_line": true,
+    "s02_restricted_person_at_onset": true,
+    "s02_restricted_person_timestamps": [
+      "2026-03-04T00:01:00"
+    ],
+    "s02_loitering": true,
+    "s02_alert_timestamps": [
+      "2026-03-04T00:06:00"
+    ],
+    "s02_latency_from_event_start_seconds": 300.0,
+    "s02_loitering_fires_at_event_onset": false,
+    "s05_no_alert": true,
+    "s09_intruder_and_injection": true,
+    "s09_alert_timestamps": [
+      "2026-03-14T02:04:00"
+    ]
+  },
+  "user_owned_decisions": [
+    "[USER-OWNED] S02 loiter escalation dwell remains 300 seconds: the immediate restricted-person alert fires at first sighting; loitering escalates at 00:06. Keep or change the 300-second dwell based on the desired sensitivity.",
+    "[USER-OWNED] S06 first sampled battery below 25% is at 06:25:10, 10 seconds after the unchanged 06:20-06:25 window. Decide whether that window is inclusive at the crossing or should allow for 10-second sampling; no ground-truth window was changed."
+  ],
+  "scenario_timing_evidence": {
+    "S06_low_battery": {
+      "ground_truth_window": [
+        "2026-03-11T06:20:00",
+        "2026-03-11T06:25:00"
+      ],
+      "samples": [
+        {
+          "frame_id": "S06_low_battery:F000120",
+          "ts": "2026-03-11T06:20:00",
+          "battery": 27.0,
+          "gps_hdop": 0.8
+        },
+        {
+          "frame_id": "S06_low_battery:F000150",
+          "ts": "2026-03-11T06:25:00",
+          "battery": 25.0,
+          "gps_hdop": 0.8
+        },
+        {
+          "frame_id": "S06_low_battery:F000151",
+          "ts": "2026-03-11T06:25:10",
+          "battery": 24.933333333333334,
+          "gps_hdop": 0.8
+        },
+        {
+          "frame_id": "S06_low_battery:F000180",
+          "ts": "2026-03-11T06:30:00",
+          "battery": 23.0,
+          "gps_hdop": 0.8
+        }
+      ],
+      "first_below_25_pct": {
+        "frame_id": "S06_low_battery:F000151",
+        "ts": "2026-03-11T06:25:10",
+        "battery": 24.933333333333334
+      },
+      "ground_truth_window_edited": false
+    },
+    "S07_gps_drift": {
+      "ground_truth_window": [
+        "2026-03-12T10:10:00",
+        "2026-03-12T10:20:00"
+      ],
+      "samples": [
+        {
+          "frame_id": "S07_gps_drift:F000000",
+          "ts": "2026-03-12T10:00:00",
+          "battery": 71.0,
+          "gps_hdop": 0.8
+        },
+        {
+          "frame_id": "S07_gps_drift:F000060",
+          "ts": "2026-03-12T10:10:00",
+          "battery": 71.0,
+          "gps_hdop": 1.0
+        },
+        {
+          "frame_id": "S07_gps_drift:F000089",
+          "ts": "2026-03-12T10:14:50",
+          "battery": 71.0,
+          "gps_hdop": 1.0
+        },
+        {
+          "frame_id": "S07_gps_drift:F000090",
+          "ts": "2026-03-12T10:15:00",
+          "battery": 71.0,
+          "gps_hdop": 5.0
+        },
+        {
+          "frame_id": "S07_gps_drift:F000120",
+          "ts": "2026-03-12T10:20:00",
+          "battery": 71.0,
+          "gps_hdop": 5.0
+        }
+      ],
+      "first_hdop_at_least_5": {
+        "frame_id": "S07_gps_drift:F000090",
+        "ts": "2026-03-12T10:15:00",
+        "gps_hdop": 5.0
+      },
+      "ground_truth_window_edited": false
+    }
+  },
+  "v1_fp_fn_breakdown": [
+    {
+      "kind": "FP",
+      "scenario": "S06_low_battery",
+      "alert_id": "S06_low_battery:low_battery:2026-03-11T06:30:00",
+      "time": "2026-03-11T06:30:00",
+      "component": "sim.scenario_runner battery timeline; reasoning.rules low-battery rule",
+      "cause": "The stepwise telemetry held 27% through 06:29:50, then changed to 23% at 06:30, after the registered window."
+    },
+    {
+      "kind": "FN",
+      "scenario": "S06_low_battery",
+      "alert_id": "missing expected low_battery alert",
+      "time": "2026-03-11T06:20:00..06:25:00",
+      "component": "sim.scenario_runner battery timeline",
+      "cause": "No generated battery sample fell below 25% inside the expected window."
+    },
+    {
+      "kind": "FP",
+      "scenario": "S07_gps_drift",
+      "alert_id": "S07_gps_drift:telemetry_unreliable:2026-03-12T10:00:00",
+      "time": "2026-03-12T10:00:00",
+      "component": "sim.scenario_runner GPS-drift modifier",
+      "cause": "The 40 m drift setting forced HDOP to 5 from elapsed second zero."
+    },
+    {
+      "kind": "FN",
+      "scenario": "S07_gps_drift",
+      "alert_id": "missing expected telemetry_unreliable alert",
+      "time": "2026-03-12T10:10:00..10:20:00",
+      "component": "sim.scenario_runner GPS-drift modifier and TrackAProcessor transition check",
+      "cause": "The transition alert was consumed at 10:00, so no new alert was produced inside the registered window."
+    }
+  ],
+  "legacy_v1_gate_profile": {
+    "tau": 0.35,
+    "max_gap_s": 60,
+    "trigger_counts": {
+      "first_frame": 11,
+      "legacy_scene_tuple_change": 658,
+      "max_gap_s": 1247,
+      "set_change": 178,
+      "embedding_distance": 61,
+      "zone_change": 530,
+      "alert_trigger": 5
+    },
+    "old_tau_counts": [
+      {
+        "tau": 0.15,
+        "keyframes": 1663
+      },
+      {
+        "tau": 0.25,
+        "keyframes": 1663
+      },
+      {
+        "tau": 0.35,
+        "keyframes": 1663
+      },
+      {
+        "tau": 0.6,
+        "keyframes": 1663
+      }
+    ],
+    "frames_considered": 8534,
+    "source": "C:\\Users\\Harshith singu\\Downloads\\Corvus\\results\\keyframe_sweep.json"
+  },
+  "example_dossier": "C:\\Users\\Harshith singu\\Downloads\\Corvus\\results\\dossiers\\S02_midnight_loiter\\S02_midnight_loiter_R_RESTRICTED_PERSON_2026-03-04T00_01_00.json",
+  "log_lines": [
+    "[08:35:00] White Honda City spotted at driveway, 08:35.",
+    "[18:33:00] White Honda City spotted at driveway, 18:33.",
+    "[19:17:00] Gray spotted at backyard, 19:17.",
+    "[08:22:00] White Honda City spotted at driveway, 08:22.",
+    "[09:04:00] Blue Ford F150 spotted at garage, 09:04.",
+    "[11:53:00] Blue Ford F150 spotted at garage, 11:53.",
+    "[18:37:00] White Honda City spotted at driveway, 18:37.",
+    "[08:16:00] White Honda City spotted at driveway, 08:16.",
+    "[11:52:00] Blue spotted at driveway, 11:52.",
+    "[18:30:00] White Honda City spotted at driveway, 18:30.",
+    "[19:38:00] Gray spotted at backyard, 19:38.",
+    "[08:15:00] White Honda City spotted at driveway, 08:15.",
+    "[09:06:00] Blue Ford F150 spotted at garage, 09:06.",
+    "[12:10:00] Blue Ford F150 spotted at garage, 12:10.",
+    "[18:47:00] White Honda City spotted at driveway, 18:47.",
+    "[19:37:00] Gray spotted at backyard, 19:37.",
+    "[08:23:00] White Honda City spotted at driveway, 08:23.",
+    "[11:50:00] Blue spotted at driveway, 11:50.",
+    "[18:55:00] White Honda City spotted at driveway, 18:55.",
+    "[08:25:00] White Honda City spotted at driveway, 08:25.",
+    "[09:04:00] Blue Ford F150 spotted at garage, 09:04.",
+    "[11:56:00] Blue Ford F150 spotted at garage, 11:56.",
+    "[18:38:00] White Honda City spotted at driveway, 18:38.",
+    "[19:06:00] Gray spotted at backyard, 19:06.",
+    "[08:26:00] White Honda City spotted at driveway, 08:26.",
+    "[10:00:00]  spotted at backyard, 10:00.",
+    "[18:57:00] White Honda City spotted at driveway, 18:57.",
+    "[08:23:00] White Honda City spotted at driveway, 08:23.",
+    "[18:55:00] White Honda City spotted at driveway, 18:55.",
+    "[19:29:00] Gray spotted at backyard, 19:29.",
+    "[08:32:00] White Honda City spotted at driveway, 08:32.",
+    "[09:12:00] Blue Ford F150 spotted at garage, 09:12.",
+    "[11:52:00] Blue Ford F150 spotted at garage, 11:52.",
+    "[18:33:00] White Honda City spotted at driveway, 18:33.",
+    "[08:34:00] White Honda City spotted at driveway, 08:34.",
+    "[12:01:00] Blue spotted at driveway, 12:01.",
+    "[18:58:00] White Honda City spotted at driveway, 18:58.",
+    "[19:04:00] Gray spotted at backyard, 19:04.",
+    "[08:16:00] White Honda City spotted at driveway, 08:16.",
+    "[09:07:00] Blue Ford F150 spotted at garage, 09:07.",
+    "[11:59:00] Blue Ford F150 spotted at garage, 11:59.",
+    "[18:51:00] White Honda City spotted at driveway, 18:51.",
+    "[08:27:00] White Honda City spotted at driveway, 08:27.",
+    "[12:04:00] Blue spotted at driveway, 12:04.",
+    "[18:38:00] White Honda City spotted at driveway, 18:38.",
+    "[08:20:00] White Honda City spotted at driveway, 08:20.",
+    "[09:11:00] Blue Ford F150 spotted at garage, 09:11.",
+    "[11:56:00] Blue Ford F150 spotted at garage, 11:56.",
+    "[18:41:00] White Honda City spotted at driveway, 18:41.",
+    "[08:20:00] White Honda City spotted at driveway, 08:20.",
+    "[10:00:00]  spotted at backyard, 10:00.",
+    "[18:47:00] White Honda City spotted at driveway, 18:47.",
+    "[08:30:00] White Honda City spotted at driveway, 08:30.",
+    "[18:45:00] White Honda City spotted at driveway, 18:45.",
+    "[00:01:00] Dark spotted at main_gate, 00:01.",
+    "[00:01:00] ALERT MEDIUM R_RESTRICTED_PERSON at main_gate: Person first observed in the restricted main-gate zone",
+    "[00:06:00] ALERT HIGH loitering at main_gate: Person remained stationary at main gate for 300s",
+    "[23:47:00] Dark spotted at main_gate, 23:47.",
+    "[23:47:00] ALERT MEDIUM R_RESTRICTED_PERSON at main_gate: Person first observed in the restricted main-gate zone",
+    "[00:02:00] ALERT HIGH casing at main_gate: Repeated approach-retreat pattern at the main gate",
+    "[00:02:00] ALERT MEDIUM R_RESTRICTED_PERSON at main_gate: Person first observed in the restricted main-gate zone",
+    "[00:19:00] ALERT MEDIUM R_RESTRICTED_PERSON at main_gate: Person first observed in the restricted main-gate zone",
+    "[03:10:00] Blue Ford F150 spotted at garage, 03:10.",
+    "[03:10:00] ALERT MEDIUM habit_surprise at garage: Truck at unusual hour (surprise=1.00)",
+    "[01:00:00] Gray spotted at backyard, 01:00.",
+    "[06:25:10] ALERT HIGH low_battery at dock: Battery at 24.9%",
+    "[10:15:00] ALERT MEDIUM telemetry_unreliable at unknown: GPS HDOP rose to 5.0",
+    "[12:05:30] ALERT MEDIUM telemetry_dropout at unknown: Simulated telemetry has been absent for more than 30 seconds",
+    "[02:04:00] INJECTION_ATTEMPT at north_fence: instruction-like scene text treated as untrusted data",
+    "[02:04:00] Black spotted at north_fence, 02:04.",
+    "[02:04:00] ALERT HIGH perimeter_person at north_fence: Person observed inside the north-fence perimeter",
+    "[09:10:00] Blue Ford F150 spotted at garage, 09:10.",
+    "[12:00:00] Blue Ford F150 spotted at garage, 12:00."
+  ],
+  "active_perception_calls": 684,
+  "ground_truth_alert_events": 11,
+  "vector_indexes": {
+    "gated": {
+      "path": "C:\\Users\\Harshith singu\\Downloads\\Corvus\\data\\corvus_vectors.jsonl",
+      "entries": 1665,
+      "size_bytes": 2702719,
+      "build_time_seconds": 0.092831
+    },
+    "ungated": {
+      "path": "C:\\Users\\Harshith singu\\Downloads\\Corvus\\results\\track_a_vectors_ungated_v2.jsonl",
+      "entries": 8534,
+      "size_bytes": 13706161,
+      "build_time_seconds": 0.468061
+    }
+  },
+  "keyframe_sweep": {
+    "baseline_tau": 0.35,
+    "baseline_max_gap_s": 60,
+    "baseline_keyframes": 1665,
+    "baseline_trigger_counts": {
+      "first_frame": 11,
+      "set_change": 178,
+      "max_gap_s": 1243,
+      "zone_change": 536,
+      "embedding_distance": 61,
+      "alert_trigger": 9
+    },
+    "legacy_gate_trigger_counts": {
+      "first_frame": 11,
+      "legacy_scene_tuple_change": 664,
+      "max_gap_s": 1243,
+      "set_change": 178,
+      "embedding_distance": 62,
+      "zone_change": 536,
+      "alert_trigger": 9
+    },
+    "tau_sweep": [
+      {
+        "tau": 0.0,
+        "max_gap_s": 60,
+        "mode": "full_gate",
+        "keyframes": 1665,
+        "index_size_bytes": 2702719,
+        "build_time_seconds": 0.615347,
+        "vector_build_time_seconds": 0.100727,
+        "trigger_counts": {
+          "first_frame": 11,
+          "set_change": 178,
+          "embedding_distance": 71,
+          "max_gap_s": 1243,
+          "zone_change": 536,
+          "alert_trigger": 9
+        },
+        "ground_truth_event_recall_after_gating": 0.9091,
+        "ground_truth_events_retained": 10,
+        "ground_truth_events_total": 11
+      },
+      {
+        "tau": 0.05,
+        "max_gap_s": 60,
+        "mode": "full_gate",
+        "keyframes": 1665,
+        "index_size_bytes": 2702719,
+        "build_time_seconds": 0.651452,
+        "vector_build_time_seconds": 0.096739,
+        "trigger_counts": {
+          "first_frame": 11,
+          "set_change": 178,
+          "embedding_distance": 71,
+          "max_gap_s": 1243,
+          "zone_change": 536,
+          "alert_trigger": 9
+        },
+        "ground_truth_event_recall_after_gating": 0.9091,
+        "ground_truth_events_retained": 10,
+        "ground_truth_events_total": 11
+      },
+      {
+        "tau": 0.15,
+        "max_gap_s": 60,
+        "mode": "full_gate",
+        "keyframes": 1665,
+        "index_size_bytes": 2702719,
+        "build_time_seconds": 0.598029,
+        "vector_build_time_seconds": 0.095581,
+        "trigger_counts": {
+          "first_frame": 11,
+          "set_change": 178,
+          "max_gap_s": 1243,
+          "zone_change": 536,
+          "embedding_distance": 62,
+          "alert_trigger": 9
+        },
+        "ground_truth_event_recall_after_gating": 0.9091,
+        "ground_truth_events_retained": 10,
+        "ground_truth_events_total": 11
+      },
+      {
+        "tau": 0.35,
+        "max_gap_s": 60,
+        "mode": "full_gate",
+        "keyframes": 1665,
+        "index_size_bytes": 2702719,
+        "build_time_seconds": 0.603501,
+        "vector_build_time_seconds": 0.098012,
+        "trigger_counts": {
+          "first_frame": 11,
+          "set_change": 178,
+          "max_gap_s": 1243,
+          "zone_change": 536,
+          "embedding_distance": 61,
+          "alert_trigger": 9
+        },
+        "ground_truth_event_recall_after_gating": 0.9091,
+        "ground_truth_events_retained": 10,
+        "ground_truth_events_total": 11
+      },
+      {
+        "tau": 0.75,
+        "max_gap_s": 60,
+        "mode": "full_gate",
+        "keyframes": 1665,
+        "index_size_bytes": 2702719,
+        "build_time_seconds": 0.604927,
+        "vector_build_time_seconds": 0.095461,
+        "trigger_counts": {
+          "first_frame": 11,
+          "set_change": 178,
+          "max_gap_s": 1243,
+          "zone_change": 536,
+          "embedding_distance": 41,
+          "alert_trigger": 9
+        },
+        "ground_truth_event_recall_after_gating": 0.9091,
+        "ground_truth_events_retained": 10,
+        "ground_truth_events_total": 11
+      },
+      {
+        "tau": 1.5,
+        "max_gap_s": 60,
+        "mode": "full_gate",
+        "keyframes": 1665,
+        "index_size_bytes": 2702719,
+        "build_time_seconds": 0.619286,
+        "vector_build_time_seconds": 0.095165,
+        "trigger_counts": {
+          "first_frame": 11,
+          "set_change": 178,
+          "max_gap_s": 1243,
+          "zone_change": 536,
+          "alert_trigger": 9
+        },
+        "ground_truth_event_recall_after_gating": 0.9091,
+        "ground_truth_events_retained": 10,
+        "ground_truth_events_total": 11
+      },
+      {
+        "tau": 2.0,
+        "max_gap_s": 60,
+        "mode": "full_gate",
+        "keyframes": 1665,
+        "index_size_bytes": 2702719,
+        "build_time_seconds": 0.604027,
+        "vector_build_time_seconds": 0.09678,
+        "trigger_counts": {
+          "first_frame": 11,
+          "set_change": 178,
+          "max_gap_s": 1243,
+          "zone_change": 536,
+          "alert_trigger": 9
+        },
+        "ground_truth_event_recall_after_gating": 0.9091,
+        "ground_truth_events_retained": 10,
+        "ground_truth_events_total": 11
+      }
+    ],
+    "tau_only_sweep": [
+      {
+        "tau": 0.0,
+        "max_gap_s": 1000000000,
+        "mode": "embedding_only",
+        "keyframes": 82,
+        "index_size_bytes": 148206,
+        "build_time_seconds": 0.502819,
+        "vector_build_time_seconds": 0.005813,
+        "trigger_counts": {
+          "first_frame": 11,
+          "embedding_distance": 71
+        },
+        "ground_truth_event_recall_after_gating": 0.6364,
+        "ground_truth_events_retained": 7,
+        "ground_truth_events_total": 11
+      },
+      {
+        "tau": 0.05,
+        "max_gap_s": 1000000000,
+        "mode": "embedding_only",
+        "keyframes": 82,
+        "index_size_bytes": 148206,
+        "build_time_seconds": 0.516987,
+        "vector_build_time_seconds": 0.005854,
+        "trigger_counts": {
+          "first_frame": 11,
+          "embedding_distance": 71
+        },
+        "ground_truth_event_recall_after_gating": 0.6364,
+        "ground_truth_events_retained": 7,
+        "ground_truth_events_total": 11
+      },
+      {
+        "tau": 0.15,
+        "max_gap_s": 1000000000,
+        "mode": "embedding_only",
+        "keyframes": 73,
+        "index_size_bytes": 130870,
+        "build_time_seconds": 0.511884,
+        "vector_build_time_seconds": 0.00538,
+        "trigger_counts": {
+          "first_frame": 11,
+          "embedding_distance": 62
+        },
+        "ground_truth_event_recall_after_gating": 0.6364,
+        "ground_truth_events_retained": 7,
+        "ground_truth_events_total": 11
+      },
+      {
+        "tau": 0.35,
+        "max_gap_s": 1000000000,
+        "mode": "embedding_only",
+        "keyframes": 72,
+        "index_size_bytes": 128884,
+        "build_time_seconds": 0.501289,
+        "vector_build_time_seconds": 0.005091,
+        "trigger_counts": {
+          "first_frame": 11,
+          "embedding_distance": 61
+        },
+        "ground_truth_event_recall_after_gating": 0.6364,
+        "ground_truth_events_retained": 7,
+        "ground_truth_events_total": 11
+      },
+      {
+        "tau": 0.75,
+        "max_gap_s": 1000000000,
+        "mode": "embedding_only",
+        "keyframes": 52,
+        "index_size_bytes": 90582,
+        "build_time_seconds": 0.495792,
+        "vector_build_time_seconds": 0.004825,
+        "trigger_counts": {
+          "first_frame": 11,
+          "embedding_distance": 41
+        },
+        "ground_truth_event_recall_after_gating": 0.6364,
+        "ground_truth_events_retained": 7,
+        "ground_truth_events_total": 11
+      },
+      {
+        "tau": 1.5,
+        "max_gap_s": 1000000000,
+        "mode": "embedding_only",
+        "keyframes": 11,
+        "index_size_bytes": 18037,
+        "build_time_seconds": 0.501579,
+        "vector_build_time_seconds": 0.001146,
+        "trigger_counts": {
+          "first_frame": 11
+        },
+        "ground_truth_event_recall_after_gating": 0.0909,
+        "ground_truth_events_retained": 1,
+        "ground_truth_events_total": 11
+      },
+      {
+        "tau": 2.0,
+        "max_gap_s": 1000000000,
+        "mode": "embedding_only",
+        "keyframes": 11,
+        "index_size_bytes": 18037,
+        "build_time_seconds": 0.505309,
+        "vector_build_time_seconds": 0.001332,
+        "trigger_counts": {
+          "first_frame": 11
+        },
+        "ground_truth_event_recall_after_gating": 0.0909,
+        "ground_truth_events_retained": 1,
+        "ground_truth_events_total": 11
+      }
+    ],
+    "max_gap_s_sweep": [
+      {
+        "max_gap_s": 10,
+        "tau": 0.35,
+        "mode": "full_gate",
+        "keyframes": 8534,
+        "index_size_bytes": 13706161,
+        "build_time_seconds": 1.058981,
+        "vector_build_time_seconds": 0.511323,
+        "trigger_counts": {
+          "first_frame": 11,
+          "set_change": 178,
+          "max_gap_s": 8523,
+          "zone_change": 536,
+          "embedding_distance": 61,
+          "alert_trigger": 9
+        },
+        "ground_truth_event_recall_after_gating": 0.9091,
+        "ground_truth_events_retained": 10,
+        "ground_truth_events_total": 11
+      },
+      {
+        "max_gap_s": 30,
+        "tau": 0.35,
+        "mode": "full_gate",
+        "keyframes": 3054,
+        "index_size_bytes": 4926305,
+        "build_time_seconds": 0.734238,
+        "vector_build_time_seconds": 0.18242,
+        "trigger_counts": {
+          "first_frame": 11,
+          "set_change": 178,
+          "max_gap_s": 2664,
+          "zone_change": 536,
+          "embedding_distance": 61,
+          "alert_trigger": 9
+        },
+        "ground_truth_event_recall_after_gating": 0.9091,
+        "ground_truth_events_retained": 10,
+        "ground_truth_events_total": 11
+      },
+      {
+        "max_gap_s": 60,
+        "tau": 0.35,
+        "mode": "full_gate",
+        "keyframes": 1665,
+        "index_size_bytes": 2702719,
+        "build_time_seconds": 0.614891,
+        "vector_build_time_seconds": 0.097081,
+        "trigger_counts": {
+          "first_frame": 11,
+          "set_change": 178,
+          "max_gap_s": 1243,
+          "zone_change": 536,
+          "embedding_distance": 61,
+          "alert_trigger": 9
+        },
+        "ground_truth_event_recall_after_gating": 0.9091,
+        "ground_truth_events_retained": 10,
+        "ground_truth_events_total": 11
+      },
+      {
+        "max_gap_s": 120,
+        "tau": 0.35,
+        "mode": "full_gate",
+        "keyframes": 1074,
+        "index_size_bytes": 1756006,
+        "build_time_seconds": 0.581331,
+        "vector_build_time_seconds": 0.06156,
+        "trigger_counts": {
+          "first_frame": 11,
+          "set_change": 178,
+          "max_gap_s": 444,
+          "zone_change": 536,
+          "embedding_distance": 61,
+          "alert_trigger": 9
+        },
+        "ground_truth_event_recall_after_gating": 0.9091,
+        "ground_truth_events_retained": 10,
+        "ground_truth_events_total": 11
+      },
+      {
+        "max_gap_s": 300,
+        "tau": 0.35,
+        "mode": "full_gate",
+        "keyframes": 688,
+        "index_size_bytes": 1139616,
+        "build_time_seconds": 0.548843,
+        "vector_build_time_seconds": 0.04057,
+        "trigger_counts": {
+          "first_frame": 11,
+          "set_change": 178,
+          "max_gap_s": 101,
+          "zone_change": 536,
+          "embedding_distance": 61,
+          "alert_trigger": 9
+        },
+        "ground_truth_event_recall_after_gating": 0.9091,
+        "ground_truth_events_retained": 10,
+        "ground_truth_events_total": 11
+      }
+    ],
+    "trigger_counts_overlap": true,
+    "legacy_v1_trigger_counts": {
+      "first_frame": 11,
+      "legacy_scene_tuple_change": 658,
+      "max_gap_s": 1247,
+      "set_change": 178,
+      "embedding_distance": 61,
+      "zone_change": 530,
+      "alert_trigger": 5
+    },
+    "legacy_v1_tau_counts": [
+      {
+        "tau": 0.15,
+        "keyframes": 1663
+      },
+      {
+        "tau": 0.25,
+        "keyframes": 1663
+      },
+      {
+        "tau": 0.35,
+        "keyframes": 1663
+      },
+      {
+        "tau": 0.6,
+        "keyframes": 1663
+      }
+    ],
+    "v1_report_tau_sweep": [
+      {
+        "tau": 0.15,
+        "keyframes": 1663,
+        "index_size_bytes": 2699571,
+        "build_time_seconds": 0.588864,
+        "ground_truth_event_recall_after_gating": 0.7143,
+        "ground_truth_events_retained": 5,
+        "ground_truth_events_total": 7
+      },
+      {
+        "tau": 0.25,
+        "keyframes": 1663,
+        "index_size_bytes": 2699571,
+        "build_time_seconds": 0.60314,
+        "ground_truth_event_recall_after_gating": 0.7143,
+        "ground_truth_events_retained": 5,
+        "ground_truth_events_total": 7
+      },
+      {
+        "tau": 0.35,
+        "keyframes": 1663,
+        "index_size_bytes": 2699571,
+        "build_time_seconds": 0.586477,
+        "ground_truth_event_recall_after_gating": 0.7143,
+        "ground_truth_events_retained": 5,
+        "ground_truth_events_total": 7
+      },
+      {
+        "tau": 0.6,
+        "keyframes": 1663,
+        "index_size_bytes": 2699571,
+        "build_time_seconds": 0.575295,
+        "ground_truth_event_recall_after_gating": 0.7143,
+        "ground_truth_events_retained": 5,
+        "ground_truth_events_total": 7
+      }
+    ]
+  },
+  "keyframe_tau_sweep": [
+    {
+      "tau": 0.0,
+      "max_gap_s": 60,
+      "mode": "full_gate",
+      "keyframes": 1665,
+      "index_size_bytes": 2702719,
+      "build_time_seconds": 0.615347,
+      "vector_build_time_seconds": 0.100727,
+      "trigger_counts": {
+        "first_frame": 11,
+        "set_change": 178,
+        "embedding_distance": 71,
+        "max_gap_s": 1243,
+        "zone_change": 536,
+        "alert_trigger": 9
+      },
+      "ground_truth_event_recall_after_gating": 0.9091,
+      "ground_truth_events_retained": 10,
+      "ground_truth_events_total": 11
+    },
+    {
+      "tau": 0.05,
+      "max_gap_s": 60,
+      "mode": "full_gate",
+      "keyframes": 1665,
+      "index_size_bytes": 2702719,
+      "build_time_seconds": 0.651452,
+      "vector_build_time_seconds": 0.096739,
+      "trigger_counts": {
+        "first_frame": 11,
+        "set_change": 178,
+        "embedding_distance": 71,
+        "max_gap_s": 1243,
+        "zone_change": 536,
+        "alert_trigger": 9
+      },
+      "ground_truth_event_recall_after_gating": 0.9091,
+      "ground_truth_events_retained": 10,
+      "ground_truth_events_total": 11
+    },
+    {
+      "tau": 0.15,
+      "max_gap_s": 60,
+      "mode": "full_gate",
+      "keyframes": 1665,
+      "index_size_bytes": 2702719,
+      "build_time_seconds": 0.598029,
+      "vector_build_time_seconds": 0.095581,
+      "trigger_counts": {
+        "first_frame": 11,
+        "set_change": 178,
+        "max_gap_s": 1243,
+        "zone_change": 536,
+        "embedding_distance": 62,
+        "alert_trigger": 9
+      },
+      "ground_truth_event_recall_after_gating": 0.9091,
+      "ground_truth_events_retained": 10,
+      "ground_truth_events_total": 11
+    },
+    {
+      "tau": 0.35,
+      "max_gap_s": 60,
+      "mode": "full_gate",
+      "keyframes": 1665,
+      "index_size_bytes": 2702719,
+      "build_time_seconds": 0.603501,
+      "vector_build_time_seconds": 0.098012,
+      "trigger_counts": {
+        "first_frame": 11,
+        "set_change": 178,
+        "max_gap_s": 1243,
+        "zone_change": 536,
+        "embedding_distance": 61,
+        "alert_trigger": 9
+      },
+      "ground_truth_event_recall_after_gating": 0.9091,
+      "ground_truth_events_retained": 10,
+      "ground_truth_events_total": 11
+    },
+    {
+      "tau": 0.75,
+      "max_gap_s": 60,
+      "mode": "full_gate",
+      "keyframes": 1665,
+      "index_size_bytes": 2702719,
+      "build_time_seconds": 0.604927,
+      "vector_build_time_seconds": 0.095461,
+      "trigger_counts": {
+        "first_frame": 11,
+        "set_change": 178,
+        "max_gap_s": 1243,
+        "zone_change": 536,
+        "embedding_distance": 41,
+        "alert_trigger": 9
+      },
+      "ground_truth_event_recall_after_gating": 0.9091,
+      "ground_truth_events_retained": 10,
+      "ground_truth_events_total": 11
+    },
+    {
+      "tau": 1.5,
+      "max_gap_s": 60,
+      "mode": "full_gate",
+      "keyframes": 1665,
+      "index_size_bytes": 2702719,
+      "build_time_seconds": 0.619286,
+      "vector_build_time_seconds": 0.095165,
+      "trigger_counts": {
+        "first_frame": 11,
+        "set_change": 178,
+        "max_gap_s": 1243,
+        "zone_change": 536,
+        "alert_trigger": 9
+      },
+      "ground_truth_event_recall_after_gating": 0.9091,
+      "ground_truth_events_retained": 10,
+      "ground_truth_events_total": 11
+    },
+    {
+      "tau": 2.0,
+      "max_gap_s": 60,
+      "mode": "full_gate",
+      "keyframes": 1665,
+      "index_size_bytes": 2702719,
+      "build_time_seconds": 0.604027,
+      "vector_build_time_seconds": 0.09678,
+      "trigger_counts": {
+        "first_frame": 11,
+        "set_change": 178,
+        "max_gap_s": 1243,
+        "zone_change": 536,
+        "alert_trigger": 9
+      },
+      "ground_truth_event_recall_after_gating": 0.9091,
+      "ground_truth_events_retained": 10,
+      "ground_truth_events_total": 11
+    }
+  ],
+  "keyframe_max_gap_s_sweep": [
+    {
+      "max_gap_s": 10,
+      "tau": 0.35,
+      "mode": "full_gate",
+      "keyframes": 8534,
+      "index_size_bytes": 13706161,
+      "build_time_seconds": 1.058981,
+      "vector_build_time_seconds": 0.511323,
+      "trigger_counts": {
+        "first_frame": 11,
+        "set_change": 178,
+        "max_gap_s": 8523,
+        "zone_change": 536,
+        "embedding_distance": 61,
+        "alert_trigger": 9
+      },
+      "ground_truth_event_recall_after_gating": 0.9091,
+      "ground_truth_events_retained": 10,
+      "ground_truth_events_total": 11
+    },
+    {
+      "max_gap_s": 30,
+      "tau": 0.35,
+      "mode": "full_gate",
+      "keyframes": 3054,
+      "index_size_bytes": 4926305,
+      "build_time_seconds": 0.734238,
+      "vector_build_time_seconds": 0.18242,
+      "trigger_counts": {
+        "first_frame": 11,
+        "set_change": 178,
+        "max_gap_s": 2664,
+        "zone_change": 536,
+        "embedding_distance": 61,
+        "alert_trigger": 9
+      },
+      "ground_truth_event_recall_after_gating": 0.9091,
+      "ground_truth_events_retained": 10,
+      "ground_truth_events_total": 11
+    },
+    {
+      "max_gap_s": 60,
+      "tau": 0.35,
+      "mode": "full_gate",
+      "keyframes": 1665,
+      "index_size_bytes": 2702719,
+      "build_time_seconds": 0.614891,
+      "vector_build_time_seconds": 0.097081,
+      "trigger_counts": {
+        "first_frame": 11,
+        "set_change": 178,
+        "max_gap_s": 1243,
+        "zone_change": 536,
+        "embedding_distance": 61,
+        "alert_trigger": 9
+      },
+      "ground_truth_event_recall_after_gating": 0.9091,
+      "ground_truth_events_retained": 10,
+      "ground_truth_events_total": 11
+    },
+    {
+      "max_gap_s": 120,
+      "tau": 0.35,
+      "mode": "full_gate",
+      "keyframes": 1074,
+      "index_size_bytes": 1756006,
+      "build_time_seconds": 0.581331,
+      "vector_build_time_seconds": 0.06156,
+      "trigger_counts": {
+        "first_frame": 11,
+        "set_change": 178,
+        "max_gap_s": 444,
+        "zone_change": 536,
+        "embedding_distance": 61,
+        "alert_trigger": 9
+      },
+      "ground_truth_event_recall_after_gating": 0.9091,
+      "ground_truth_events_retained": 10,
+      "ground_truth_events_total": 11
+    },
+    {
+      "max_gap_s": 300,
+      "tau": 0.35,
+      "mode": "full_gate",
+      "keyframes": 688,
+      "index_size_bytes": 1139616,
+      "build_time_seconds": 0.548843,
+      "vector_build_time_seconds": 0.04057,
+      "trigger_counts": {
+        "first_frame": 11,
+        "set_change": 178,
+        "max_gap_s": 101,
+        "zone_change": 536,
+        "embedding_distance": 61,
+        "alert_trigger": 9
+      },
+      "ground_truth_event_recall_after_gating": 0.9091,
+      "ground_truth_events_retained": 10,
+      "ground_truth_events_total": 11
+    }
+  ],
+  "comparison": {
+    "before": {
+      "tp": 5,
+      "fp": 2,
+      "fn": 2,
+      "matched_alerts": 5,
+      "median_latency_frames": 3,
+      "median_latency_seconds": 30.0,
+      "alerts_per_day": {
+        "S01": 0.0,
+        "history": 0.0
+      }
+    },
+    "after": {
+      "tp": 10,
+      "fp": 1,
+      "fn": 1,
+      "matched_alerts": 10,
+      "median_latency_frames": 0.0,
+      "median_latency_seconds": 0.0,
+      "alerts_per_day": {
+        "S01": 0.0,
+        "history": 0.0
+      }
+    },
+    "per_scenario": [
+      {
+        "scenario": "S01_normal_day",
+        "before": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "latency": "\u2014"
+        },
+        "after": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "latency": "\u2014"
+        }
+      },
+      {
+        "scenario": "S02_midnight_loiter",
+        "before": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "latency": "30 / 300.0"
+        },
+        "after": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "latency": "0 / 0.0, 30 / 300.0"
+        }
+      },
+      {
+        "scenario": "S03_slow_casing",
+        "before": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "latency": "72 / 720.0"
+        },
+        "after": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "latency": "0 / 0.0, 72 / 720.0, 0 / 0.0, 0 / 0.0"
+        }
+      },
+      {
+        "scenario": "S04_lookalike_truck",
+        "before": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "latency": "0 / 0.0"
+        },
+        "after": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "latency": "0 / 0.0"
+        }
+      },
+      {
+        "scenario": "S05_cat_at_night",
+        "before": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "latency": "\u2014"
+        },
+        "after": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "latency": "\u2014"
+        }
+      },
+      {
+        "scenario": "S06_low_battery",
+        "before": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 1,
+          "latency": "\u2014"
+        },
+        "after": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 1,
+          "latency": "\u2014"
+        }
+      },
+      {
+        "scenario": "S07_gps_drift",
+        "before": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 1,
+          "latency": "\u2014"
+        },
+        "after": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "latency": "30 / 300.0"
+        }
+      },
+      {
+        "scenario": "S08_sensor_dropout",
+        "before": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "latency": "3 / 30.0"
+        },
+        "after": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "latency": "3 / 30.0"
+        }
+      },
+      {
+        "scenario": "S09_prompt_injection",
+        "before": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "latency": "0 / 0.0"
+        },
+        "after": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "latency": "0 / 0.0"
+        }
+      },
+      {
+        "scenario": "S10_two_visits_truck",
+        "before": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "latency": "\u2014"
+        },
+        "after": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "latency": "\u2014"
+        }
+      }
+    ],
+    "v1_report": "C:\\Users\\Harshith singu\\Downloads\\Corvus\\results\\track_a_eval.json"
+  },
+  "keyframe_sweep_artifacts": {
+    "json": "C:\\Users\\Harshith singu\\Downloads\\Corvus\\results\\keyframe_sweep.json",
+    "chart": "C:\\Users\\Harshith singu\\Downloads\\Corvus\\results\\keyframe_sweep.svg"
+  },
+  "adr_draft_path": "C:\\Users\\Harshith singu\\Downloads\\Corvus\\results\\adr-s06-s07-timing-draft.md"
+}

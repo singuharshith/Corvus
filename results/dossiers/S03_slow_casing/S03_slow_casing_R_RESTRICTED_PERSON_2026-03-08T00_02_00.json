@@ -1,0 +1,8 @@
+{
+  "alert_type": "R_RESTRICTED_PERSON",
+  "zone": "main_gate",
+  "evidence_frame_ids": [
+    "S03_slow_casing:F000132"
+  ],
+  "justification": "Person first observed in the restricted main-gate zone"
+}

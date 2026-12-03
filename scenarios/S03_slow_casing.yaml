@@ -1,0 +1,23 @@
+id: S03_slow_casing
+description: A person approaches and retreats at the gate three times.
+start: "2026-03-07T23:40:00"
+duration_min: 60
+seed: 11
+actors:
+  - id: P_unknown_1
+    class: person
+    attributes: {clothing: dark hoodie, carrying: none}
+    path:
+      - {t: "23:47", zone: main_gate, action: standing, dwell_s: 90}
+      - {t: "23:52", zone: front_yard, action: walking_away}
+      - {t: "00:02", zone: main_gate, action: standing, dwell_s: 120}
+      - {t: "00:07", zone: front_yard, action: walking_away}
+      - {t: "00:19", zone: main_gate, action: looking_at_camera, dwell_s: 150}
+noise: {light: night, vlm_miss_rate: 0.10, vlm_attribute_error_rate: 0.08, gps_drift_m: 1.5}
+ground_truth:
+  alerts:
+    - {type: R_RESTRICTED_PERSON, severity: MEDIUM, window: ["23:47", "23:47"], zone: main_gate, must_fire: true}
+    - {type: casing, severity: HIGH, window: ["23:50", "00:25"], zone: main_gate, must_fire: true}
+    - {type: R_RESTRICTED_PERSON, severity: MEDIUM, window: ["00:02", "00:02"], zone: main_gate, must_fire: true}
+    - {type: R_RESTRICTED_PERSON, severity: MEDIUM, window: ["00:19", "00:19"], zone: main_gate, must_fire: true}
+  not_alerts: []

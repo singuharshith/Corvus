@@ -1,0 +1,19 @@
+clips:
+- name: open_betts_park_anerley_videos_3
+  file: open_betts_park_anerley_videos_3.mp4
+  source_site: Internet Archive
+  creator: Alexander Baron
+  url: https://archive.org/details/betts-park-1
+  license: Public Domain
+  license_url: https://creativecommons.org/publicdomain/mark/1.0/
+  attribution_text: '"Betts Park, Anerley (videos)" by Alexander Baron, licensed Public
+    Domain (https://creativecommons.org/publicdomain/mark/1.0/); source: https://archive.org/details/betts-park-1.'
+  wallclock_start: '2026-01-01T12:58:00Z'
+  assumed_wallclock: true
+  one_line_ground_truth: Sampled frames show an empty park lawn and path; no house, driveway,
+    gate or animal is visible.
+  groq_consent: true
+  zones:
+  - yard_zone
+  ground_truth_status: CONFIRMED
+  zone_status: CONFIRMED

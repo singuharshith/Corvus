@@ -1,0 +1,13 @@
+id: S07_gps_drift
+description: GPS uncertainty spikes and the inferred drone pose jumps.
+start: "2026-03-12T10:00:00"
+duration_min: 25
+seed: 7
+actors: []
+telemetry:
+  hdop_timeline: [0.8, 1.0, 3.2, 6.4, 4.8]
+noise: {light: day, vlm_miss_rate: 0.05, vlm_attribute_error_rate: 0.05, gps_drift_m: 40, gps_drift_start_s: 900}
+ground_truth:
+  alerts:
+    - {type: telemetry_unreliable, severity: MEDIUM, window: ["10:10", "10:20"], zone: unknown, must_fire: true}
+  not_alerts: []

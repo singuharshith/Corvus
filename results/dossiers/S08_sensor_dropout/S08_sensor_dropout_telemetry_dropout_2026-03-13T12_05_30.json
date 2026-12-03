@@ -1,0 +1,8 @@
+{
+  "alert_type": "telemetry_dropout",
+  "zone": "unknown",
+  "evidence_frame_ids": [
+    "S08_sensor_dropout:F000033"
+  ],
+  "justification": "Simulated telemetry has been absent for more than 30 seconds"
+}

@@ -1,0 +1,6 @@
+mode,tolerance_s,registered_recall,registered_precision,registered_redundancy,registered_latency_seconds,heldout_recall,heldout_precision,heldout_redundancy,alerts_per_day_s01,alerts_per_day_history,frames,keyframes,db_size_bytes
+A_rules_only,10.0,0.8181818181818182,1.0,0,0.0,0.5,1.0,0,0.0,0.0,8652,1689,7516160
+B_habits,10.0,0.9090909090909091,1.0,0,0.0,0.5,1.0,0,0.0,0.0,8652,1689,7516160
+C_hypotheses,10.0,1.0,1.0,0,0.0,0.5,1.0,0,0.0,0.0,8652,1689,7512064
+D_skeptic,10.0,1.0,1.0,0,0.0,0.5,1.0,0,0.0,0.0,8652,1689,7512064
+E_gating_off,10.0,1.0,1.0,0,0.0,0.5,1.0,0,0.0,0.0,8652,8652,7512064

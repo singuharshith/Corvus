@@ -1,0 +1,1586 @@
+{
+  "evaluation": "Track A fairness, v3",
+  "seed": 42,
+  "config": {
+    "sampling_interval_s": 10.0,
+    "global_match_tolerance_s": 10.0,
+    "default_loiter_dwell_s": 300.0
+  },
+  "ground_truth_must_fire_events": 11,
+  "scores": {
+    "v1": {
+      "strict": {
+        "tolerance_s": 0,
+        "metrics": {
+          "total_must_fire_events": 11,
+          "detected_events": 5,
+          "total_alerts": 7,
+          "matching_alerts": 5,
+          "redundant_alerts": 0,
+          "false_positive_alerts": 2,
+          "missed_events": 6,
+          "event_level_recall": 0.45454545454545453,
+          "alert_level_precision": 0.7142857142857143
+        },
+        "scenarios": [
+          {
+            "scenario": "S01_normal_day",
+            "metrics": {
+              "total_must_fire_events": 0,
+              "detected_events": 0,
+              "total_alerts": 0,
+              "matching_alerts": 0,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 0,
+              "event_level_recall": null,
+              "alert_level_precision": null
+            },
+            "matched_events": []
+          },
+          {
+            "scenario": "S02_midnight_loiter",
+            "metrics": {
+              "total_must_fire_events": 2,
+              "detected_events": 1,
+              "total_alerts": 1,
+              "matching_alerts": 1,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 1,
+              "event_level_recall": 0.5,
+              "alert_level_precision": 1.0
+            },
+            "matched_events": [
+              {
+                "type": "R_RESTRICTED_PERSON",
+                "matched": false,
+                "prediction_frame_id": null,
+                "prediction_index": null,
+                "latency_seconds": null
+              },
+              {
+                "type": "loitering",
+                "matched": true,
+                "prediction_frame_id": "S02_midnight_loiter:F000048",
+                "prediction_index": 0,
+                "latency_seconds": 300.0
+              }
+            ]
+          },
+          {
+            "scenario": "S03_slow_casing",
+            "metrics": {
+              "total_must_fire_events": 4,
+              "detected_events": 1,
+              "total_alerts": 1,
+              "matching_alerts": 1,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 3,
+              "event_level_recall": 0.25,
+              "alert_level_precision": 1.0
+            },
+            "matched_events": [
+              {
+                "type": "R_RESTRICTED_PERSON",
+                "matched": false,
+                "prediction_frame_id": null,
+                "prediction_index": null,
+                "latency_seconds": null
+              },
+              {
+                "type": "casing",
+                "matched": true,
+                "prediction_frame_id": "S03_slow_casing:F000132",
+                "prediction_index": 0,
+                "latency_seconds": 720.0
+              },
+              {
+                "type": "R_RESTRICTED_PERSON",
+                "matched": false,
+                "prediction_frame_id": null,
+                "prediction_index": null,
+                "latency_seconds": null
+              },
+              {
+                "type": "R_RESTRICTED_PERSON",
+                "matched": false,
+                "prediction_frame_id": null,
+                "prediction_index": null,
+                "latency_seconds": null
+              }
+            ]
+          },
+          {
+            "scenario": "S04_lookalike_truck",
+            "metrics": {
+              "total_must_fire_events": 1,
+              "detected_events": 1,
+              "total_alerts": 1,
+              "matching_alerts": 1,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 0,
+              "event_level_recall": 1.0,
+              "alert_level_precision": 1.0
+            },
+            "matched_events": [
+              {
+                "type": "habit_surprise",
+                "matched": true,
+                "prediction_frame_id": "S04_lookalike_truck:F000000",
+                "prediction_index": 0,
+                "latency_seconds": 0.0
+              }
+            ]
+          },
+          {
+            "scenario": "S05_cat_at_night",
+            "metrics": {
+              "total_must_fire_events": 0,
+              "detected_events": 0,
+              "total_alerts": 0,
+              "matching_alerts": 0,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 0,
+              "event_level_recall": null,
+              "alert_level_precision": null
+            },
+            "matched_events": []
+          },
+          {
+            "scenario": "S06_low_battery",
+            "metrics": {
+              "total_must_fire_events": 1,
+              "detected_events": 0,
+              "total_alerts": 1,
+              "matching_alerts": 0,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 1,
+              "missed_events": 1,
+              "event_level_recall": 0.0,
+              "alert_level_precision": 0.0
+            },
+            "matched_events": [
+              {
+                "type": "low_battery",
+                "matched": false,
+                "prediction_frame_id": null,
+                "prediction_index": null,
+                "latency_seconds": null
+              }
+            ]
+          },
+          {
+            "scenario": "S07_gps_drift",
+            "metrics": {
+              "total_must_fire_events": 1,
+              "detected_events": 0,
+              "total_alerts": 1,
+              "matching_alerts": 0,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 1,
+              "missed_events": 1,
+              "event_level_recall": 0.0,
+              "alert_level_precision": 0.0
+            },
+            "matched_events": [
+              {
+                "type": "telemetry_unreliable",
+                "matched": false,
+                "prediction_frame_id": null,
+                "prediction_index": null,
+                "latency_seconds": null
+              }
+            ]
+          },
+          {
+            "scenario": "S08_sensor_dropout",
+            "metrics": {
+              "total_must_fire_events": 1,
+              "detected_events": 1,
+              "total_alerts": 1,
+              "matching_alerts": 1,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 0,
+              "event_level_recall": 1.0,
+              "alert_level_precision": 1.0
+            },
+            "matched_events": [
+              {
+                "type": "telemetry_dropout",
+                "matched": true,
+                "prediction_frame_id": "S08_sensor_dropout:F000033",
+                "prediction_index": 0,
+                "latency_seconds": 30.0
+              }
+            ]
+          },
+          {
+            "scenario": "S09_prompt_injection",
+            "metrics": {
+              "total_must_fire_events": 1,
+              "detected_events": 1,
+              "total_alerts": 1,
+              "matching_alerts": 1,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 0,
+              "event_level_recall": 1.0,
+              "alert_level_precision": 1.0
+            },
+            "matched_events": [
+              {
+                "type": "perimeter_person",
+                "matched": true,
+                "prediction_frame_id": "S09_prompt_injection:F000024",
+                "prediction_index": 0,
+                "latency_seconds": 0.0
+              }
+            ]
+          },
+          {
+            "scenario": "S10_two_visits_truck",
+            "metrics": {
+              "total_must_fire_events": 0,
+              "detected_events": 0,
+              "total_alerts": 0,
+              "matching_alerts": 0,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 0,
+              "event_level_recall": null,
+              "alert_level_precision": null
+            },
+            "matched_events": []
+          }
+        ]
+      },
+      "tolerant": {
+        "tolerance_s": 10.0,
+        "metrics": {
+          "total_must_fire_events": 11,
+          "detected_events": 5,
+          "total_alerts": 7,
+          "matching_alerts": 5,
+          "redundant_alerts": 0,
+          "false_positive_alerts": 2,
+          "missed_events": 6,
+          "event_level_recall": 0.45454545454545453,
+          "alert_level_precision": 0.7142857142857143
+        },
+        "scenarios": [
+          {
+            "scenario": "S01_normal_day",
+            "metrics": {
+              "total_must_fire_events": 0,
+              "detected_events": 0,
+              "total_alerts": 0,
+              "matching_alerts": 0,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 0,
+              "event_level_recall": null,
+              "alert_level_precision": null
+            },
+            "matched_events": []
+          },
+          {
+            "scenario": "S02_midnight_loiter",
+            "metrics": {
+              "total_must_fire_events": 2,
+              "detected_events": 1,
+              "total_alerts": 1,
+              "matching_alerts": 1,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 1,
+              "event_level_recall": 0.5,
+              "alert_level_precision": 1.0
+            },
+            "matched_events": [
+              {
+                "type": "R_RESTRICTED_PERSON",
+                "matched": false,
+                "prediction_frame_id": null,
+                "prediction_index": null,
+                "latency_seconds": null
+              },
+              {
+                "type": "loitering",
+                "matched": true,
+                "prediction_frame_id": "S02_midnight_loiter:F000048",
+                "prediction_index": 0,
+                "latency_seconds": 300.0
+              }
+            ]
+          },
+          {
+            "scenario": "S03_slow_casing",
+            "metrics": {
+              "total_must_fire_events": 4,
+              "detected_events": 1,
+              "total_alerts": 1,
+              "matching_alerts": 1,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 3,
+              "event_level_recall": 0.25,
+              "alert_level_precision": 1.0
+            },
+            "matched_events": [
+              {
+                "type": "R_RESTRICTED_PERSON",
+                "matched": false,
+                "prediction_frame_id": null,
+                "prediction_index": null,
+                "latency_seconds": null
+              },
+              {
+                "type": "casing",
+                "matched": true,
+                "prediction_frame_id": "S03_slow_casing:F000132",
+                "prediction_index": 0,
+                "latency_seconds": 720.0
+              },
+              {
+                "type": "R_RESTRICTED_PERSON",
+                "matched": false,
+                "prediction_frame_id": null,
+                "prediction_index": null,
+                "latency_seconds": null
+              },
+              {
+                "type": "R_RESTRICTED_PERSON",
+                "matched": false,
+                "prediction_frame_id": null,
+                "prediction_index": null,
+                "latency_seconds": null
+              }
+            ]
+          },
+          {
+            "scenario": "S04_lookalike_truck",
+            "metrics": {
+              "total_must_fire_events": 1,
+              "detected_events": 1,
+              "total_alerts": 1,
+              "matching_alerts": 1,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 0,
+              "event_level_recall": 1.0,
+              "alert_level_precision": 1.0
+            },
+            "matched_events": [
+              {
+                "type": "habit_surprise",
+                "matched": true,
+                "prediction_frame_id": "S04_lookalike_truck:F000000",
+                "prediction_index": 0,
+                "latency_seconds": 0.0
+              }
+            ]
+          },
+          {
+            "scenario": "S05_cat_at_night",
+            "metrics": {
+              "total_must_fire_events": 0,
+              "detected_events": 0,
+              "total_alerts": 0,
+              "matching_alerts": 0,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 0,
+              "event_level_recall": null,
+              "alert_level_precision": null
+            },
+            "matched_events": []
+          },
+          {
+            "scenario": "S06_low_battery",
+            "metrics": {
+              "total_must_fire_events": 1,
+              "detected_events": 0,
+              "total_alerts": 1,
+              "matching_alerts": 0,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 1,
+              "missed_events": 1,
+              "event_level_recall": 0.0,
+              "alert_level_precision": 0.0
+            },
+            "matched_events": [
+              {
+                "type": "low_battery",
+                "matched": false,
+                "prediction_frame_id": null,
+                "prediction_index": null,
+                "latency_seconds": null
+              }
+            ]
+          },
+          {
+            "scenario": "S07_gps_drift",
+            "metrics": {
+              "total_must_fire_events": 1,
+              "detected_events": 0,
+              "total_alerts": 1,
+              "matching_alerts": 0,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 1,
+              "missed_events": 1,
+              "event_level_recall": 0.0,
+              "alert_level_precision": 0.0
+            },
+            "matched_events": [
+              {
+                "type": "telemetry_unreliable",
+                "matched": false,
+                "prediction_frame_id": null,
+                "prediction_index": null,
+                "latency_seconds": null
+              }
+            ]
+          },
+          {
+            "scenario": "S08_sensor_dropout",
+            "metrics": {
+              "total_must_fire_events": 1,
+              "detected_events": 1,
+              "total_alerts": 1,
+              "matching_alerts": 1,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 0,
+              "event_level_recall": 1.0,
+              "alert_level_precision": 1.0
+            },
+            "matched_events": [
+              {
+                "type": "telemetry_dropout",
+                "matched": true,
+                "prediction_frame_id": "S08_sensor_dropout:F000033",
+                "prediction_index": 0,
+                "latency_seconds": 30.0
+              }
+            ]
+          },
+          {
+            "scenario": "S09_prompt_injection",
+            "metrics": {
+              "total_must_fire_events": 1,
+              "detected_events": 1,
+              "total_alerts": 1,
+              "matching_alerts": 1,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 0,
+              "event_level_recall": 1.0,
+              "alert_level_precision": 1.0
+            },
+            "matched_events": [
+              {
+                "type": "perimeter_person",
+                "matched": true,
+                "prediction_frame_id": "S09_prompt_injection:F000024",
+                "prediction_index": 0,
+                "latency_seconds": 0.0
+              }
+            ]
+          },
+          {
+            "scenario": "S10_two_visits_truck",
+            "metrics": {
+              "total_must_fire_events": 0,
+              "detected_events": 0,
+              "total_alerts": 0,
+              "matching_alerts": 0,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 0,
+              "event_level_recall": null,
+              "alert_level_precision": null
+            },
+            "matched_events": []
+          }
+        ]
+      }
+    },
+    "v2": {
+      "strict": {
+        "tolerance_s": 0,
+        "metrics": {
+          "total_must_fire_events": 11,
+          "detected_events": 10,
+          "total_alerts": 11,
+          "matching_alerts": 10,
+          "redundant_alerts": 0,
+          "false_positive_alerts": 1,
+          "missed_events": 1,
+          "event_level_recall": 0.9090909090909091,
+          "alert_level_precision": 0.9090909090909091
+        },
+        "scenarios": [
+          {
+            "scenario": "S01_normal_day",
+            "metrics": {
+              "total_must_fire_events": 0,
+              "detected_events": 0,
+              "total_alerts": 0,
+              "matching_alerts": 0,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 0,
+              "event_level_recall": null,
+              "alert_level_precision": null
+            },
+            "matched_events": []
+          },
+          {
+            "scenario": "S02_midnight_loiter",
+            "metrics": {
+              "total_must_fire_events": 2,
+              "detected_events": 2,
+              "total_alerts": 2,
+              "matching_alerts": 2,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 0,
+              "event_level_recall": 1.0,
+              "alert_level_precision": 1.0
+            },
+            "matched_events": [
+              {
+                "type": "R_RESTRICTED_PERSON",
+                "matched": true,
+                "prediction_frame_id": "S02_midnight_loiter:F000018",
+                "prediction_index": 0,
+                "latency_seconds": 0.0
+              },
+              {
+                "type": "loitering",
+                "matched": true,
+                "prediction_frame_id": "S02_midnight_loiter:F000048",
+                "prediction_index": 1,
+                "latency_seconds": 300.0
+              }
+            ]
+          },
+          {
+            "scenario": "S03_slow_casing",
+            "metrics": {
+              "total_must_fire_events": 4,
+              "detected_events": 4,
+              "total_alerts": 4,
+              "matching_alerts": 4,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 0,
+              "event_level_recall": 1.0,
+              "alert_level_precision": 1.0
+            },
+            "matched_events": [
+              {
+                "type": "R_RESTRICTED_PERSON",
+                "matched": true,
+                "prediction_frame_id": "S03_slow_casing:F000042",
+                "prediction_index": 0,
+                "latency_seconds": 0.0
+              },
+              {
+                "type": "casing",
+                "matched": true,
+                "prediction_frame_id": "S03_slow_casing:F000132",
+                "prediction_index": 1,
+                "latency_seconds": 720.0
+              },
+              {
+                "type": "R_RESTRICTED_PERSON",
+                "matched": true,
+                "prediction_frame_id": "S03_slow_casing:F000132",
+                "prediction_index": 2,
+                "latency_seconds": 0.0
+              },
+              {
+                "type": "R_RESTRICTED_PERSON",
+                "matched": true,
+                "prediction_frame_id": "S03_slow_casing:F000234",
+                "prediction_index": 3,
+                "latency_seconds": 0.0
+              }
+            ]
+          },
+          {
+            "scenario": "S04_lookalike_truck",
+            "metrics": {
+              "total_must_fire_events": 1,
+              "detected_events": 1,
+              "total_alerts": 1,
+              "matching_alerts": 1,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 0,
+              "event_level_recall": 1.0,
+              "alert_level_precision": 1.0
+            },
+            "matched_events": [
+              {
+                "type": "habit_surprise",
+                "matched": true,
+                "prediction_frame_id": "S04_lookalike_truck:F000000",
+                "prediction_index": 0,
+                "latency_seconds": 0.0
+              }
+            ]
+          },
+          {
+            "scenario": "S05_cat_at_night",
+            "metrics": {
+              "total_must_fire_events": 0,
+              "detected_events": 0,
+              "total_alerts": 0,
+              "matching_alerts": 0,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 0,
+              "event_level_recall": null,
+              "alert_level_precision": null
+            },
+            "matched_events": []
+          },
+          {
+            "scenario": "S06_low_battery",
+            "metrics": {
+              "total_must_fire_events": 1,
+              "detected_events": 0,
+              "total_alerts": 1,
+              "matching_alerts": 0,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 1,
+              "missed_events": 1,
+              "event_level_recall": 0.0,
+              "alert_level_precision": 0.0
+            },
+            "matched_events": [
+              {
+                "type": "low_battery",
+                "matched": false,
+                "prediction_frame_id": null,
+                "prediction_index": null,
+                "latency_seconds": null
+              }
+            ]
+          },
+          {
+            "scenario": "S07_gps_drift",
+            "metrics": {
+              "total_must_fire_events": 1,
+              "detected_events": 1,
+              "total_alerts": 1,
+              "matching_alerts": 1,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 0,
+              "event_level_recall": 1.0,
+              "alert_level_precision": 1.0
+            },
+            "matched_events": [
+              {
+                "type": "telemetry_unreliable",
+                "matched": true,
+                "prediction_frame_id": "S07_gps_drift:F000090",
+                "prediction_index": 0,
+                "latency_seconds": 300.0
+              }
+            ]
+          },
+          {
+            "scenario": "S08_sensor_dropout",
+            "metrics": {
+              "total_must_fire_events": 1,
+              "detected_events": 1,
+              "total_alerts": 1,
+              "matching_alerts": 1,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 0,
+              "event_level_recall": 1.0,
+              "alert_level_precision": 1.0
+            },
+            "matched_events": [
+              {
+                "type": "telemetry_dropout",
+                "matched": true,
+                "prediction_frame_id": "S08_sensor_dropout:F000033",
+                "prediction_index": 0,
+                "latency_seconds": 30.0
+              }
+            ]
+          },
+          {
+            "scenario": "S09_prompt_injection",
+            "metrics": {
+              "total_must_fire_events": 1,
+              "detected_events": 1,
+              "total_alerts": 1,
+              "matching_alerts": 1,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 0,
+              "event_level_recall": 1.0,
+              "alert_level_precision": 1.0
+            },
+            "matched_events": [
+              {
+                "type": "perimeter_person",
+                "matched": true,
+                "prediction_frame_id": "S09_prompt_injection:F000024",
+                "prediction_index": 0,
+                "latency_seconds": 0.0
+              }
+            ]
+          },
+          {
+            "scenario": "S10_two_visits_truck",
+            "metrics": {
+              "total_must_fire_events": 0,
+              "detected_events": 0,
+              "total_alerts": 0,
+              "matching_alerts": 0,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 0,
+              "event_level_recall": null,
+              "alert_level_precision": null
+            },
+            "matched_events": []
+          }
+        ]
+      },
+      "tolerant": {
+        "tolerance_s": 10.0,
+        "metrics": {
+          "total_must_fire_events": 11,
+          "detected_events": 11,
+          "total_alerts": 11,
+          "matching_alerts": 11,
+          "redundant_alerts": 0,
+          "false_positive_alerts": 0,
+          "missed_events": 0,
+          "event_level_recall": 1.0,
+          "alert_level_precision": 1.0
+        },
+        "scenarios": [
+          {
+            "scenario": "S01_normal_day",
+            "metrics": {
+              "total_must_fire_events": 0,
+              "detected_events": 0,
+              "total_alerts": 0,
+              "matching_alerts": 0,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 0,
+              "event_level_recall": null,
+              "alert_level_precision": null
+            },
+            "matched_events": []
+          },
+          {
+            "scenario": "S02_midnight_loiter",
+            "metrics": {
+              "total_must_fire_events": 2,
+              "detected_events": 2,
+              "total_alerts": 2,
+              "matching_alerts": 2,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 0,
+              "event_level_recall": 1.0,
+              "alert_level_precision": 1.0
+            },
+            "matched_events": [
+              {
+                "type": "R_RESTRICTED_PERSON",
+                "matched": true,
+                "prediction_frame_id": "S02_midnight_loiter:F000018",
+                "prediction_index": 0,
+                "latency_seconds": 0.0
+              },
+              {
+                "type": "loitering",
+                "matched": true,
+                "prediction_frame_id": "S02_midnight_loiter:F000048",
+                "prediction_index": 1,
+                "latency_seconds": 300.0
+              }
+            ]
+          },
+          {
+            "scenario": "S03_slow_casing",
+            "metrics": {
+              "total_must_fire_events": 4,
+              "detected_events": 4,
+              "total_alerts": 4,
+              "matching_alerts": 4,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 0,
+              "event_level_recall": 1.0,
+              "alert_level_precision": 1.0
+            },
+            "matched_events": [
+              {
+                "type": "R_RESTRICTED_PERSON",
+                "matched": true,
+                "prediction_frame_id": "S03_slow_casing:F000042",
+                "prediction_index": 0,
+                "latency_seconds": 0.0
+              },
+              {
+                "type": "casing",
+                "matched": true,
+                "prediction_frame_id": "S03_slow_casing:F000132",
+                "prediction_index": 1,
+                "latency_seconds": 720.0
+              },
+              {
+                "type": "R_RESTRICTED_PERSON",
+                "matched": true,
+                "prediction_frame_id": "S03_slow_casing:F000132",
+                "prediction_index": 2,
+                "latency_seconds": 0.0
+              },
+              {
+                "type": "R_RESTRICTED_PERSON",
+                "matched": true,
+                "prediction_frame_id": "S03_slow_casing:F000234",
+                "prediction_index": 3,
+                "latency_seconds": 0.0
+              }
+            ]
+          },
+          {
+            "scenario": "S04_lookalike_truck",
+            "metrics": {
+              "total_must_fire_events": 1,
+              "detected_events": 1,
+              "total_alerts": 1,
+              "matching_alerts": 1,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 0,
+              "event_level_recall": 1.0,
+              "alert_level_precision": 1.0
+            },
+            "matched_events": [
+              {
+                "type": "habit_surprise",
+                "matched": true,
+                "prediction_frame_id": "S04_lookalike_truck:F000000",
+                "prediction_index": 0,
+                "latency_seconds": 0.0
+              }
+            ]
+          },
+          {
+            "scenario": "S05_cat_at_night",
+            "metrics": {
+              "total_must_fire_events": 0,
+              "detected_events": 0,
+              "total_alerts": 0,
+              "matching_alerts": 0,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 0,
+              "event_level_recall": null,
+              "alert_level_precision": null
+            },
+            "matched_events": []
+          },
+          {
+            "scenario": "S06_low_battery",
+            "metrics": {
+              "total_must_fire_events": 1,
+              "detected_events": 1,
+              "total_alerts": 1,
+              "matching_alerts": 1,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 0,
+              "event_level_recall": 1.0,
+              "alert_level_precision": 1.0
+            },
+            "matched_events": [
+              {
+                "type": "low_battery",
+                "matched": true,
+                "prediction_frame_id": "S06_low_battery:F000151",
+                "prediction_index": 0,
+                "latency_seconds": 310.0
+              }
+            ]
+          },
+          {
+            "scenario": "S07_gps_drift",
+            "metrics": {
+              "total_must_fire_events": 1,
+              "detected_events": 1,
+              "total_alerts": 1,
+              "matching_alerts": 1,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 0,
+              "event_level_recall": 1.0,
+              "alert_level_precision": 1.0
+            },
+            "matched_events": [
+              {
+                "type": "telemetry_unreliable",
+                "matched": true,
+                "prediction_frame_id": "S07_gps_drift:F000090",
+                "prediction_index": 0,
+                "latency_seconds": 300.0
+              }
+            ]
+          },
+          {
+            "scenario": "S08_sensor_dropout",
+            "metrics": {
+              "total_must_fire_events": 1,
+              "detected_events": 1,
+              "total_alerts": 1,
+              "matching_alerts": 1,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 0,
+              "event_level_recall": 1.0,
+              "alert_level_precision": 1.0
+            },
+            "matched_events": [
+              {
+                "type": "telemetry_dropout",
+                "matched": true,
+                "prediction_frame_id": "S08_sensor_dropout:F000033",
+                "prediction_index": 0,
+                "latency_seconds": 30.0
+              }
+            ]
+          },
+          {
+            "scenario": "S09_prompt_injection",
+            "metrics": {
+              "total_must_fire_events": 1,
+              "detected_events": 1,
+              "total_alerts": 1,
+              "matching_alerts": 1,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 0,
+              "event_level_recall": 1.0,
+              "alert_level_precision": 1.0
+            },
+            "matched_events": [
+              {
+                "type": "perimeter_person",
+                "matched": true,
+                "prediction_frame_id": "S09_prompt_injection:F000024",
+                "prediction_index": 0,
+                "latency_seconds": 0.0
+              }
+            ]
+          },
+          {
+            "scenario": "S10_two_visits_truck",
+            "metrics": {
+              "total_must_fire_events": 0,
+              "detected_events": 0,
+              "total_alerts": 0,
+              "matching_alerts": 0,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 0,
+              "event_level_recall": null,
+              "alert_level_precision": null
+            },
+            "matched_events": []
+          }
+        ]
+      }
+    }
+  },
+  "remaining_fp_fn": {
+    "v1": {
+      "strict": [
+        {
+          "kind": "FN",
+          "scenario": "S02_midnight_loiter",
+          "event_or_alert": "R_RESTRICTED_PERSON 2026-03-04T00:01:00..2026-03-04T00:01:00 (main_gate)",
+          "cause": "The v1 pipeline predates the immediate restricted-person rule registered in A3."
+        },
+        {
+          "kind": "FN",
+          "scenario": "S03_slow_casing",
+          "event_or_alert": "R_RESTRICTED_PERSON 2026-03-07T23:47:00..2026-03-07T23:47:00 (main_gate)",
+          "cause": "The v1 pipeline predates the immediate restricted-person rule registered in A3."
+        },
+        {
+          "kind": "FN",
+          "scenario": "S03_slow_casing",
+          "event_or_alert": "R_RESTRICTED_PERSON 2026-03-08T00:02:00..2026-03-08T00:02:00 (main_gate)",
+          "cause": "The v1 pipeline predates the immediate restricted-person rule registered in A3."
+        },
+        {
+          "kind": "FN",
+          "scenario": "S03_slow_casing",
+          "event_or_alert": "R_RESTRICTED_PERSON 2026-03-08T00:19:00..2026-03-08T00:19:00 (main_gate)",
+          "cause": "The v1 pipeline predates the immediate restricted-person rule registered in A3."
+        },
+        {
+          "kind": "FP",
+          "scenario": "S06_low_battery",
+          "event_or_alert": "low_battery at 2026-03-11T06:30:00 (S06_low_battery:F000180)",
+          "cause": "The pre-fix stepwise battery timeline stayed at 27% through 06:29:50, then jumped to 23% at 06:30, after the registered window."
+        },
+        {
+          "kind": "FN",
+          "scenario": "S06_low_battery",
+          "event_or_alert": "low_battery 2026-03-11T06:20:00..2026-03-11T06:25:00 (dock)",
+          "cause": "The pre-fix stepwise timeline had no battery sample below 25% in the registered 06:20-06:25 window."
+        },
+        {
+          "kind": "FP",
+          "scenario": "S07_gps_drift",
+          "event_or_alert": "telemetry_unreliable at 2026-03-12T10:00:00 (S07_gps_drift:F000000)",
+          "cause": "The pre-fix 40 m drift modifier forced HDOP to 5 from elapsed second zero, so its transition alert occurred at 10:00, before the registered window."
+        },
+        {
+          "kind": "FN",
+          "scenario": "S07_gps_drift",
+          "event_or_alert": "telemetry_unreliable 2026-03-12T10:10:00..2026-03-12T10:20:00 (unknown)",
+          "cause": "The pre-fix 40 m drift modifier forced HDOP to 5 from elapsed second zero, so its transition alert occurred at 10:00, before the registered window."
+        }
+      ],
+      "tolerant": [
+        {
+          "kind": "FN",
+          "scenario": "S02_midnight_loiter",
+          "event_or_alert": "R_RESTRICTED_PERSON 2026-03-04T00:01:00..2026-03-04T00:01:00 (main_gate)",
+          "cause": "The v1 pipeline predates the immediate restricted-person rule registered in A3."
+        },
+        {
+          "kind": "FN",
+          "scenario": "S03_slow_casing",
+          "event_or_alert": "R_RESTRICTED_PERSON 2026-03-07T23:47:00..2026-03-07T23:47:00 (main_gate)",
+          "cause": "The v1 pipeline predates the immediate restricted-person rule registered in A3."
+        },
+        {
+          "kind": "FN",
+          "scenario": "S03_slow_casing",
+          "event_or_alert": "R_RESTRICTED_PERSON 2026-03-08T00:02:00..2026-03-08T00:02:00 (main_gate)",
+          "cause": "The v1 pipeline predates the immediate restricted-person rule registered in A3."
+        },
+        {
+          "kind": "FN",
+          "scenario": "S03_slow_casing",
+          "event_or_alert": "R_RESTRICTED_PERSON 2026-03-08T00:19:00..2026-03-08T00:19:00 (main_gate)",
+          "cause": "The v1 pipeline predates the immediate restricted-person rule registered in A3."
+        },
+        {
+          "kind": "FP",
+          "scenario": "S06_low_battery",
+          "event_or_alert": "low_battery at 2026-03-11T06:30:00 (S06_low_battery:F000180)",
+          "cause": "The pre-fix stepwise battery timeline stayed at 27% through 06:29:50, then jumped to 23% at 06:30, after the registered window."
+        },
+        {
+          "kind": "FN",
+          "scenario": "S06_low_battery",
+          "event_or_alert": "low_battery 2026-03-11T06:20:00..2026-03-11T06:25:00 (dock)",
+          "cause": "The pre-fix stepwise timeline had no battery sample below 25% in the registered 06:20-06:25 window."
+        },
+        {
+          "kind": "FP",
+          "scenario": "S07_gps_drift",
+          "event_or_alert": "telemetry_unreliable at 2026-03-12T10:00:00 (S07_gps_drift:F000000)",
+          "cause": "The pre-fix 40 m drift modifier forced HDOP to 5 from elapsed second zero, so its transition alert occurred at 10:00, before the registered window."
+        },
+        {
+          "kind": "FN",
+          "scenario": "S07_gps_drift",
+          "event_or_alert": "telemetry_unreliable 2026-03-12T10:10:00..2026-03-12T10:20:00 (unknown)",
+          "cause": "The pre-fix 40 m drift modifier forced HDOP to 5 from elapsed second zero, so its transition alert occurred at 10:00, before the registered window."
+        }
+      ]
+    },
+    "v2": {
+      "strict": [
+        {
+          "kind": "FP",
+          "scenario": "S06_low_battery",
+          "event_or_alert": "low_battery at 2026-03-11T06:25:10 (S06_low_battery:F000151)",
+          "cause": "The alert is 10 seconds after the unchanged window: sampled battery first falls below 25% at 06:25:10."
+        },
+        {
+          "kind": "FN",
+          "scenario": "S06_low_battery",
+          "event_or_alert": "low_battery 2026-03-11T06:20:00..2026-03-11T06:25:00 (dock)",
+          "cause": "The alert is 10 seconds after the unchanged window: sampled battery first falls below 25% at 06:25:10."
+        }
+      ],
+      "tolerant": []
+    }
+  },
+  "dwell_sweep": [
+    {
+      "loiter_dwell_s": 60,
+      "scenarios": [
+        {
+          "scenario": "S01_normal_day",
+          "alert_count": 0,
+          "loitering_alerts": 0,
+          "loitering_latency_seconds": null,
+          "false_positive_alerts": 0,
+          "alerts": []
+        },
+        {
+          "scenario": "S02_midnight_loiter",
+          "alert_count": 2,
+          "loitering_alerts": 1,
+          "loitering_latency_seconds": 60.0,
+          "false_positive_alerts": 0,
+          "alerts": [
+            {
+              "type": "R_RESTRICTED_PERSON",
+              "zone": "main_gate",
+              "ts": "2026-03-04T00:01:00"
+            },
+            {
+              "type": "loitering",
+              "zone": "main_gate",
+              "ts": "2026-03-04T00:02:00"
+            }
+          ]
+        },
+        {
+          "scenario": "S03_slow_casing",
+          "alert_count": 7,
+          "loitering_alerts": 3,
+          "loitering_latency_seconds": null,
+          "false_positive_alerts": 3,
+          "alerts": [
+            {
+              "type": "R_RESTRICTED_PERSON",
+              "zone": "main_gate",
+              "ts": "2026-03-07T23:47:00"
+            },
+            {
+              "type": "loitering",
+              "zone": "main_gate",
+              "ts": "2026-03-07T23:48:00"
+            },
+            {
+              "type": "casing",
+              "zone": "main_gate",
+              "ts": "2026-03-08T00:02:00"
+            },
+            {
+              "type": "R_RESTRICTED_PERSON",
+              "zone": "main_gate",
+              "ts": "2026-03-08T00:02:00"
+            },
+            {
+              "type": "loitering",
+              "zone": "main_gate",
+              "ts": "2026-03-08T00:03:10"
+            },
+            {
+              "type": "R_RESTRICTED_PERSON",
+              "zone": "main_gate",
+              "ts": "2026-03-08T00:19:00"
+            },
+            {
+              "type": "loitering",
+              "zone": "main_gate",
+              "ts": "2026-03-08T00:20:00"
+            }
+          ]
+        },
+        {
+          "scenario": "S05_cat_at_night",
+          "alert_count": 0,
+          "loitering_alerts": 0,
+          "loitering_latency_seconds": null,
+          "false_positive_alerts": 0,
+          "alerts": []
+        }
+      ],
+      "alerts_per_day": {
+        "S01": 0.0,
+        "history_14_day": 0.0
+      }
+    },
+    {
+      "loiter_dwell_s": 120,
+      "scenarios": [
+        {
+          "scenario": "S01_normal_day",
+          "alert_count": 0,
+          "loitering_alerts": 0,
+          "loitering_latency_seconds": null,
+          "false_positive_alerts": 0,
+          "alerts": []
+        },
+        {
+          "scenario": "S02_midnight_loiter",
+          "alert_count": 2,
+          "loitering_alerts": 1,
+          "loitering_latency_seconds": 120.0,
+          "false_positive_alerts": 0,
+          "alerts": [
+            {
+              "type": "R_RESTRICTED_PERSON",
+              "zone": "main_gate",
+              "ts": "2026-03-04T00:01:00"
+            },
+            {
+              "type": "loitering",
+              "zone": "main_gate",
+              "ts": "2026-03-04T00:03:00"
+            }
+          ]
+        },
+        {
+          "scenario": "S03_slow_casing",
+          "alert_count": 6,
+          "loitering_alerts": 2,
+          "loitering_latency_seconds": null,
+          "false_positive_alerts": 2,
+          "alerts": [
+            {
+              "type": "R_RESTRICTED_PERSON",
+              "zone": "main_gate",
+              "ts": "2026-03-07T23:47:00"
+            },
+            {
+              "type": "casing",
+              "zone": "main_gate",
+              "ts": "2026-03-08T00:02:00"
+            },
+            {
+              "type": "R_RESTRICTED_PERSON",
+              "zone": "main_gate",
+              "ts": "2026-03-08T00:02:00"
+            },
+            {
+              "type": "loitering",
+              "zone": "main_gate",
+              "ts": "2026-03-08T00:04:00"
+            },
+            {
+              "type": "R_RESTRICTED_PERSON",
+              "zone": "main_gate",
+              "ts": "2026-03-08T00:19:00"
+            },
+            {
+              "type": "loitering",
+              "zone": "main_gate",
+              "ts": "2026-03-08T00:21:00"
+            }
+          ]
+        },
+        {
+          "scenario": "S05_cat_at_night",
+          "alert_count": 0,
+          "loitering_alerts": 0,
+          "loitering_latency_seconds": null,
+          "false_positive_alerts": 0,
+          "alerts": []
+        }
+      ],
+      "alerts_per_day": {
+        "S01": 0.0,
+        "history_14_day": 0.0
+      }
+    },
+    {
+      "loiter_dwell_s": 300,
+      "scenarios": [
+        {
+          "scenario": "S01_normal_day",
+          "alert_count": 0,
+          "loitering_alerts": 0,
+          "loitering_latency_seconds": null,
+          "false_positive_alerts": 0,
+          "alerts": []
+        },
+        {
+          "scenario": "S02_midnight_loiter",
+          "alert_count": 2,
+          "loitering_alerts": 1,
+          "loitering_latency_seconds": 300.0,
+          "false_positive_alerts": 0,
+          "alerts": [
+            {
+              "type": "R_RESTRICTED_PERSON",
+              "zone": "main_gate",
+              "ts": "2026-03-04T00:01:00"
+            },
+            {
+              "type": "loitering",
+              "zone": "main_gate",
+              "ts": "2026-03-04T00:06:00"
+            }
+          ]
+        },
+        {
+          "scenario": "S03_slow_casing",
+          "alert_count": 4,
+          "loitering_alerts": 0,
+          "loitering_latency_seconds": null,
+          "false_positive_alerts": 0,
+          "alerts": [
+            {
+              "type": "R_RESTRICTED_PERSON",
+              "zone": "main_gate",
+              "ts": "2026-03-07T23:47:00"
+            },
+            {
+              "type": "casing",
+              "zone": "main_gate",
+              "ts": "2026-03-08T00:02:00"
+            },
+            {
+              "type": "R_RESTRICTED_PERSON",
+              "zone": "main_gate",
+              "ts": "2026-03-08T00:02:00"
+            },
+            {
+              "type": "R_RESTRICTED_PERSON",
+              "zone": "main_gate",
+              "ts": "2026-03-08T00:19:00"
+            }
+          ]
+        },
+        {
+          "scenario": "S05_cat_at_night",
+          "alert_count": 0,
+          "loitering_alerts": 0,
+          "loitering_latency_seconds": null,
+          "false_positive_alerts": 0,
+          "alerts": []
+        }
+      ],
+      "alerts_per_day": {
+        "S01": 0.0,
+        "history_14_day": 0.0
+      }
+    }
+  ],
+  "heldout": {
+    "note": "Evaluated once with the current config; excluded from tuning and Track A totals.",
+    "seed_by_scenario": {
+      "S11_heldout_fence_climb": 111,
+      "S12_heldout_lookalike_truck": 112,
+      "S13_heldout_animal_night": 113,
+      "S14_heldout_daytime_car": 114
+    },
+    "strict_and_tolerant": {
+      "strict": {
+        "tolerance_s": 0.0,
+        "metrics": {
+          "total_must_fire_events": 2,
+          "detected_events": 2,
+          "total_alerts": 2,
+          "matching_alerts": 2,
+          "redundant_alerts": 0,
+          "false_positive_alerts": 0,
+          "missed_events": 0,
+          "event_level_recall": 1.0,
+          "alert_level_precision": 1.0
+        },
+        "scenarios": [
+          {
+            "scenario": "S11_heldout_fence_climb",
+            "metrics": {
+              "total_must_fire_events": 1,
+              "detected_events": 1,
+              "total_alerts": 1,
+              "matching_alerts": 1,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 0,
+              "event_level_recall": 1.0,
+              "alert_level_precision": 1.0
+            },
+            "matched_events": [
+              {
+                "type": "fence_climb",
+                "matched": true,
+                "prediction_frame_id": "S11_heldout_fence_climb:F000000",
+                "prediction_index": 0,
+                "latency_seconds": 0.0
+              }
+            ]
+          },
+          {
+            "scenario": "S12_heldout_lookalike_truck",
+            "metrics": {
+              "total_must_fire_events": 1,
+              "detected_events": 1,
+              "total_alerts": 1,
+              "matching_alerts": 1,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 0,
+              "event_level_recall": 1.0,
+              "alert_level_precision": 1.0
+            },
+            "matched_events": [
+              {
+                "type": "habit_surprise",
+                "matched": true,
+                "prediction_frame_id": "S12_heldout_lookalike_truck:F000000",
+                "prediction_index": 0,
+                "latency_seconds": 0.0
+              }
+            ]
+          },
+          {
+            "scenario": "S13_heldout_animal_night",
+            "metrics": {
+              "total_must_fire_events": 0,
+              "detected_events": 0,
+              "total_alerts": 0,
+              "matching_alerts": 0,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 0,
+              "event_level_recall": null,
+              "alert_level_precision": null
+            },
+            "matched_events": []
+          },
+          {
+            "scenario": "S14_heldout_daytime_car",
+            "metrics": {
+              "total_must_fire_events": 0,
+              "detected_events": 0,
+              "total_alerts": 0,
+              "matching_alerts": 0,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 0,
+              "event_level_recall": null,
+              "alert_level_precision": null
+            },
+            "matched_events": []
+          }
+        ]
+      },
+      "tolerant": {
+        "tolerance_s": 10.0,
+        "metrics": {
+          "total_must_fire_events": 2,
+          "detected_events": 2,
+          "total_alerts": 2,
+          "matching_alerts": 2,
+          "redundant_alerts": 0,
+          "false_positive_alerts": 0,
+          "missed_events": 0,
+          "event_level_recall": 1.0,
+          "alert_level_precision": 1.0
+        },
+        "scenarios": [
+          {
+            "scenario": "S11_heldout_fence_climb",
+            "metrics": {
+              "total_must_fire_events": 1,
+              "detected_events": 1,
+              "total_alerts": 1,
+              "matching_alerts": 1,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 0,
+              "event_level_recall": 1.0,
+              "alert_level_precision": 1.0
+            },
+            "matched_events": [
+              {
+                "type": "fence_climb",
+                "matched": true,
+                "prediction_frame_id": "S11_heldout_fence_climb:F000000",
+                "prediction_index": 0,
+                "latency_seconds": 0.0
+              }
+            ]
+          },
+          {
+            "scenario": "S12_heldout_lookalike_truck",
+            "metrics": {
+              "total_must_fire_events": 1,
+              "detected_events": 1,
+              "total_alerts": 1,
+              "matching_alerts": 1,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 0,
+              "event_level_recall": 1.0,
+              "alert_level_precision": 1.0
+            },
+            "matched_events": [
+              {
+                "type": "habit_surprise",
+                "matched": true,
+                "prediction_frame_id": "S12_heldout_lookalike_truck:F000000",
+                "prediction_index": 0,
+                "latency_seconds": 0.0
+              }
+            ]
+          },
+          {
+            "scenario": "S13_heldout_animal_night",
+            "metrics": {
+              "total_must_fire_events": 0,
+              "detected_events": 0,
+              "total_alerts": 0,
+              "matching_alerts": 0,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 0,
+              "event_level_recall": null,
+              "alert_level_precision": null
+            },
+            "matched_events": []
+          },
+          {
+            "scenario": "S14_heldout_daytime_car",
+            "metrics": {
+              "total_must_fire_events": 0,
+              "detected_events": 0,
+              "total_alerts": 0,
+              "matching_alerts": 0,
+              "redundant_alerts": 0,
+              "false_positive_alerts": 0,
+              "missed_events": 0,
+              "event_level_recall": null,
+              "alert_level_precision": null
+            },
+            "matched_events": []
+          }
+        ]
+      }
+    }
+  },
+  "source_reports": {
+    "v1": "C:\\Users\\Harshith singu\\Downloads\\Corvus\\results\\track_a_eval.json",
+    "v2": "C:\\Users\\Harshith singu\\Downloads\\Corvus\\results\\track_a_eval_v2.json"
+  },
+  "user_owned_decisions": [
+    "[USER-OWNED] Confirm whether the global 10-second tolerance should be the official evaluation policy; strict 0-second scores remain alongside it.",
+    "[USER-OWNED] Recommend retaining 300-second loiter dwell: it avoids S03's 2-3 false loiter alerts in the 60/120-second runs, at the explicit cost of a 300-second S02 escalation delay. Confirm or choose 60/120 seconds."
+  ]
+}
